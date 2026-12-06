@@ -1,0 +1,1126 @@
+{
+  "shirt": {
+    "slug": "shirt",
+    "title": "Similar products:",
+    "brand": "AADI SHOP",
+    "price": 799,
+    "oldPrice": 1499,
+    "discount": "47% OFF",
+    "rating": 4.3,
+    "reviewsCount": "128",
+    "gallery": [
+      "/item/image_file/shirt_image/image1.png",
+      "/item/image_file/shirt_image/image2.png",
+      "/item/image_file/shirt_image/image3.png",
+      "/item/image_file/shirt_image/image4.png"
+    ],
+    "colorVariants": [
+      "/item/image_file/shirt_image/image1.png",
+      "/item/image_file/shirt_image/image2.png",
+      "/item/image_file/shirt_image/image3.png",
+      "/item/image_file/shirt_image/image4.png"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "highlights": [
+      {
+        "label": "Pack of",
+        "value": "1"
+      },
+      {
+        "label": "Fabric",
+        "value": "Cotton Blend"
+      },
+      {
+        "label": "Fit",
+        "value": "Regular"
+      },
+      {
+        "label": "Pattern",
+        "value": "Solid"
+      },
+      {
+        "label": "Color",
+        "value": "Black"
+      },
+      {
+        "label": "Collor",
+        "value": "pink Collor"
+      }
+    ],
+    "backRoute": "/products/shirts",
+    "similar": [
+      {
+        "id": "shirt-sim-1",
+        "image": "/item/image_file/shirt_image/image1.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "shirt-sim-2",
+        "image": "/item/image_file/shirt_image/image5.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "shirt-sim-3",
+        "image": "/item/image_file/shirt_image/image8.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "shirt-sim-4",
+        "image": "/item/image_file/shirt_image/image3.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "shirt-sim-5",
+        "image": "/item/image_file/shirt_image/imaged9.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "shirt-sim-6",
+        "image": "/item/image_file/shirt_image/imaged10.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "shirt-sim-7",
+        "image": "/item/image_file/shirt_image/imaged12.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "shirt-sim-8",
+        "image": "/item/image_file/shirt_image/imaged13.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      }
+    ]
+  },
+  "men": {
+    "slug": "men",
+    "title": "Similar products:",
+    "brand": "AADI SHOP",
+    "price": 799,
+    "oldPrice": 1499,
+    "discount": "47% OFF",
+    "rating": 4.3,
+    "reviewsCount": "128",
+    "gallery": [
+      "/item/Men_shuts_image/image112.png",
+      "/item/Men_shuts_image/image110.png",
+      "/item/Men_shuts_image/image111.png",
+      "/item/Men_shuts_image/image114.png"
+    ],
+    "colorVariants": [
+      "/item/Men_shuts_image/image112.png",
+      "/item/Men_shuts_image/image110.png",
+      "/item/Men_shuts_image/image111.png",
+      "/item/Men_shuts_image/image114.png"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "highlights": [
+      {
+        "label": "Pack of",
+        "value": "1"
+      },
+      {
+        "label": "Fabric",
+        "value": "Cotton Blend"
+      },
+      {
+        "label": "Fit",
+        "value": "Regular"
+      },
+      {
+        "label": "Pattern",
+        "value": "Solid"
+      },
+      {
+        "label": "Color",
+        "value": "Black"
+      },
+      {
+        "label": "Collor",
+        "value": "pink Collor"
+      }
+    ],
+    "backRoute": "/products/men",
+    "similar": [
+      {
+        "id": "men-sim-1",
+        "image": "/item/Men_shuts_image/image200.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "men-sim-2",
+        "image": "/item/Men_shuts_image/image195.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "men-sim-3",
+        "image": "/item/Men_shuts_image/image190.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "men-sim-4",
+        "image": "/item/Men_shuts_image/image185.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "men-sim-5",
+        "image": "/item/Men_shuts_image/image180.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "men-sim-6",
+        "image": "/item/Men_shuts_image/image170.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "men-sim-7",
+        "image": "/item/Men_shuts_image/image175.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "men-sim-8",
+        "image": "/item/Men_shuts_image/image160.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      }
+    ]
+  },
+  "women": {
+    "slug": "women",
+    "title": "Similar products:",
+    "brand": "AADI SHOP",
+    "price": 799,
+    "oldPrice": 1499,
+    "discount": "47% OFF",
+    "rating": 4.3,
+    "reviewsCount": "128",
+    "gallery": [
+      "/product/women_image/image1.png",
+      "/product/women_image/image5.png",
+      "/product/women_image/image3.png",
+      "/product/women_image/image4.png"
+    ],
+    "colorVariants": [
+      "/product/women_image/image1.png",
+      "/product/women_image/image5.png",
+      "/product/women_image/image3.png",
+      "/product/women_image/image4.png"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "highlights": [
+      {
+        "label": "Pack of",
+        "value": "1"
+      },
+      {
+        "label": "Fabric",
+        "value": "Cotton Blend"
+      },
+      {
+        "label": "Fit",
+        "value": "Regular"
+      },
+      {
+        "label": "Pattern",
+        "value": "Solid"
+      },
+      {
+        "label": "Color",
+        "value": "Black"
+      },
+      {
+        "label": "Collor",
+        "value": "pink Collor"
+      }
+    ],
+    "backRoute": "/products/women",
+    "similar": [
+      {
+        "id": "women-sim-1",
+        "image": "/product/women_image/image10.png",
+        "name": "capasino Women hanack",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "women-sim-2",
+        "image": "/product/women_image/image11.png",
+        "name": "Shree Ramkrishna Fab Women Cotton Rayon Kurti Pant Dupatta Set",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "women-sim-3",
+        "image": "/product/women_image/image12.png",
+        "name": "LIFE-TALE Women Nighty (Blue)",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "women-sim-4",
+        "image": "/product/women_image/image13.png",
+        "name": "Shree Ramkrishna Fab Women Cotton Rayon Kurti Pant Dupatta Set",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "women-sim-5",
+        "image": "/product/women_image/image14.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "women-sim-6",
+        "image": "/product/women_image/image15.png",
+        "name": "Bansi Enterprise Women Cotton Rayon Kurta Pant Dupatta Set",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "women-sim-7",
+        "image": "/product/women_image/image15.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "women-sim-8",
+        "image": "/product/women_image/image16.png",
+        "name": "Bansi Enterprise Women Cotton Rayon Kurta Pant Dupatta Set",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      }
+    ]
+  },
+  "kids": {
+    "slug": "kids",
+    "title": "Similar products:",
+    "brand": "AADI SHOP",
+    "price": 799,
+    "oldPrice": 1499,
+    "discount": "47% OFF",
+    "rating": 4.3,
+    "reviewsCount": "128",
+    "gallery": [
+      "/item/child_image/image220.png",
+      "/item/child_image/image221.png"
+    ],
+    "colorVariants": [
+      "/item/child_image/image220.png",
+      "/item/child_image/image221.png"
+    ],
+    "sizes": [
+      "0 - 6 month",
+      "6 - 12 Months",
+      "1 - 2 years",
+      "2 - 3 years",
+      "3 - 4 years",
+      "4 - 5 years"
+    ],
+    "highlights": [
+      {
+        "label": "Pack of",
+        "value": "1"
+      },
+      {
+        "label": "Fabric",
+        "value": "Cotton Blend"
+      },
+      {
+        "label": "Fit",
+        "value": "Regular"
+      },
+      {
+        "label": "Pattern",
+        "value": "Solid"
+      },
+      {
+        "label": "Color",
+        "value": "Black"
+      },
+      {
+        "label": "Collor",
+        "value": "pink Collor"
+      }
+    ],
+    "backRoute": "/products/kids",
+    "similar": [
+      {
+        "id": "kids-sim-1",
+        "image": "/item/child_image/image7.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "kids-sim-2",
+        "image": "/item/child_image/image9.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "kids-sim-3",
+        "image": "/item/child_image/image11.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "kids-sim-4",
+        "image": "/item/child_image/image14.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "kids-sim-5",
+        "image": "/item/child_image/image17.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "kids-sim-6",
+        "image": "/item/child_image/image20.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "kids-sim-7",
+        "image": "/item/child_image/image20.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "kids-sim-8",
+        "image": "/item/child_image/image221.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      }
+    ]
+  },
+  "t-shirt": {
+    "slug": "t-shirt",
+    "title": "Similar products:",
+    "brand": "AADI SHOP",
+    "price": 799,
+    "oldPrice": 1499,
+    "discount": "47% OFF",
+    "rating": 4.3,
+    "reviewsCount": "128",
+    "gallery": [
+      "/item/image_file/t_shirt_image/image1.png",
+      "/item/image_file/t_shirt_image/image2.png",
+      "/item/image_file/t_shirt_image/image4.png",
+      "/item/image_file/t_shirt_image/image5.png"
+    ],
+    "colorVariants": [
+      "/item/image_file/t_shirt_image/image1.png",
+      "/item/image_file/t_shirt_image/image2.png",
+      "/item/image_file/t_shirt_image/image4.png",
+      "/item/image_file/t_shirt_image/image5.png"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "highlights": [
+      {
+        "label": "Pack of",
+        "value": "1"
+      },
+      {
+        "label": "Fabric",
+        "value": "Cotton Blend"
+      },
+      {
+        "label": "Fit",
+        "value": "Regular"
+      },
+      {
+        "label": "Pattern",
+        "value": "Solid"
+      },
+      {
+        "label": "Color",
+        "value": "Black"
+      },
+      {
+        "label": "Collor",
+        "value": "pink Collor"
+      }
+    ],
+    "backRoute": "/products/t-shirts",
+    "similar": [
+      {
+        "id": "t-shirt-sim-1",
+        "image": "/item/image_file/t_shirt_image/image2.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "t-shirt-sim-2",
+        "image": "/item/image_file/t_shirt_image/image6.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "t-shirt-sim-3",
+        "image": "/item/image_file/t_shirt_image/image5.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "t-shirt-sim-4",
+        "image": "/item/image_file/t_shirt_image/image9.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "t-shirt-sim-5",
+        "image": "/item/image_file/t_shirt_image/image2.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "t-shirt-sim-6",
+        "image": "/item/image_file/t_shirt_image/image11.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "t-shirt-sim-7",
+        "image": "/item/image_file/t_shirt_image/image4.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "t-shirt-sim-8",
+        "image": "/item/image_file/t_shirt_image/image2.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      }
+    ]
+  },
+  "jeans": {
+    "slug": "jeans",
+    "title": "Similar products:",
+    "brand": "AADI SHOP",
+    "price": 799,
+    "oldPrice": 1499,
+    "discount": "47% OFF",
+    "rating": 4.3,
+    "reviewsCount": "128",
+    "gallery": [
+      "/product/jeans_image/image1.png",
+      "/product/jeans_image/imaged2.png",
+      "/product/jeans_image/imaged3.png",
+      "/product/jeans_image/imaged4.png"
+    ],
+    "colorVariants": [
+      "/product/jeans_image/image1.png",
+      "/product/jeans_image/imaged2.png",
+      "/product/jeans_image/imaged3.png",
+      "/product/jeans_image/imaged4.png"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "highlights": [
+      {
+        "label": "Pack of",
+        "value": "1"
+      },
+      {
+        "label": "Fabric",
+        "value": "Cotton Blend"
+      },
+      {
+        "label": "Fit",
+        "value": "Regular"
+      },
+      {
+        "label": "Pattern",
+        "value": "Solid"
+      },
+      {
+        "label": "Color",
+        "value": "Black"
+      },
+      {
+        "label": "Collor",
+        "value": "pink Collor"
+      }
+    ],
+    "backRoute": "/products/jeans",
+    "similar": [
+      {
+        "id": "jeans-sim-1",
+        "image": "/product/jeans_image/image24.png",
+        "name": "White skinny jeans for men",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "jeans-sim-2",
+        "image": "/product/jeans_image/image12.png",
+        "name": "Blue baggy Jeans for men's",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "jeans-sim-3",
+        "image": "/product/jeans_image/imaged15.png",
+        "name": "Men's Blue baggy Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "jeans-sim-4",
+        "image": "/product/jeans_image/imaged8.png",
+        "name": "Denim Blue Jeans for men's",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "jeans-sim-5",
+        "image": "/product/jeans_image/imaged11.png",
+        "name": "Men's Blue dennim Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "jeans-sim-6",
+        "image": "/product/jeans_image/imaged18.png",
+        "name": "white baggy Jeans for men's",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "jeans-sim-7",
+        "image": "/product/jeans_image/image16.png",
+        "name": "Men's white Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "jeans-sim-8",
+        "image": "/product/jeans_image/imaged21.png",
+        "name": "Cream colour Jeans for men's",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      }
+    ]
+  },
+  "hoodies": {
+    "slug": "hoodies",
+    "title": "Men's Regular Fit Solid Spread Collar Casual Shirt",
+    "brand": "AADI SHOP",
+    "price": 799,
+    "oldPrice": 1499,
+    "discount": "47% OFF",
+    "rating": 4.3,
+    "reviewsCount": "128",
+    "gallery": [
+      "/product/Hoodies_image/image1.png",
+      "/product/Hoodies_image/imaged2.png",
+      "/product/Hoodies_image/imaged3.png",
+      "/product/Hoodies_image/imaged4.png"
+    ],
+    "colorVariants": [
+      "/product/Hoodies_image/image1.png",
+      "/product/Hoodies_image/image5.png",
+      "/product/Hoodies_image/image6.png",
+      "/product/Hoodies_image/image15.png",
+      "/product/Hoodies_image/image10.png",
+      "/product/Hoodies_image/image9.png"
+    ],
+    "sizes": [
+      "0 - 6 month",
+      "6 - 12 Months",
+      "1 - 2 years",
+      "2 - 3 years",
+      "3 - 4 years",
+      "4 - 5 years"
+    ],
+    "highlights": [
+      {
+        "label": "Pack of",
+        "value": "1"
+      },
+      {
+        "label": "Fabric",
+        "value": "Cotton Blend"
+      },
+      {
+        "label": "Fit",
+        "value": "Regular"
+      },
+      {
+        "label": "Pattern",
+        "value": "Solid"
+      },
+      {
+        "label": "Color",
+        "value": "Black"
+      },
+      {
+        "label": "Collar",
+        "value": "Pink Collar"
+      }
+    ],
+    "backRoute": "/products/hoodies",
+    "similar": [
+      {
+        "id": "hoodies-sim-1",
+        "image": "/product/Hoodies_image/image23.png",
+        "name": "Men & Women Full Sleeve Graphic Print Hooded Sweatshirt",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "hoodies-sim-2",
+        "image": "/product/Hoodies_image/image22.png",
+        "name": "Preeo Men & Women Full Sleeve Graphic Print Hooded Sweatshirt",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "hoodies-sim-3",
+        "image": "/product/Hoodies_image/image21.png",
+        "name": "KCON Men & Women Full Sleeve Printed Hooded Sweatshirt",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "hoodies-sim-4",
+        "image": "/product/Hoodies_image/image20.png",
+        "name": "Men & Women Full Sleeve Printed Hooded Sweatshirt",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "hoodies-sim-5",
+        "image": "/product/Hoodies_image/image19.png",
+        "name": "Avora Men & Women Full Sleeve Printed Hooded Sweatshirt",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      }
+    ]
+  },
+  "shoes": {
+    "slug": "shoes",
+    "title": "Similar products:",
+    "brand": "AADI SHOP",
+    "price": 799,
+    "oldPrice": 1499,
+    "discount": "47% OFF",
+    "rating": 4.3,
+    "reviewsCount": "128",
+    "gallery": [
+      "/product/shoes/image1.png",
+      "/product/shoes/image.png",
+      "/product/shoes/imaged3.png",
+      "/product/shoes/imaged2.png"
+    ],
+    "colorVariants": [
+      "/product/shoes/image1.png",
+      "/product/shoes/image.png",
+      "/product/shoes/imaged3.png",
+      "/product/shoes/imaged2.png"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "highlights": [
+      {
+        "label": "Pack of",
+        "value": "1"
+      },
+      {
+        "label": "Fabric",
+        "value": "Cotton Blend"
+      },
+      {
+        "label": "Fit",
+        "value": "Regular"
+      },
+      {
+        "label": "Pattern",
+        "value": "Solid"
+      },
+      {
+        "label": "Color",
+        "value": "Black"
+      },
+      {
+        "label": "Collor",
+        "value": "pink Collor"
+      }
+    ],
+    "backRoute": "/products/shoes",
+    "similar": [
+      {
+        "id": "shoes-sim-1",
+        "image": "/product/shoes/image_Woodland52.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "shoes-sim-2",
+        "image": "/product/shoes/image_skechers44.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "shoes-sim-3",
+        "image": "/product/shoes/image.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "shoes-sim-4",
+        "image": "/product/shoes/image_campus36.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "shoes-sim-5",
+        "image": "/product/shoes/image12.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "shoes-sim-6",
+        "image": "/product/shoes/image16.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "shoes-sim-7",
+        "image": "/product/shoes/image28.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      },
+      {
+        "id": "shoes-sim-8",
+        "image": "/product/shoes/image_aadi24.png",
+        "name": "Men's Blue Jeans",
+        "price": 999,
+        "oldPrice": 1499,
+        "discount": "-25%",
+        "rating": 4.4,
+        "reviews": "76"
+      }
+    ]
+  },
+  "watch": {
+    "slug": "watch",
+    "title": "Luxury Chronograph Analog Watch for Men",
+    "brand": "AADI SHOP",
+    "price": 1999,
+    "oldPrice": 4999,
+    "discount": "60% OFF",
+    "rating": 4.5,
+    "reviewsCount": "128",
+    "gallery": [
+      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=90",
+      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=200&q=80",
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=200&q=80",
+      "https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=200&q=80",
+      "https://images.unsplash.com/photo-1495857000853-fe46c8aefc30?auto=format&fit=crop&w=200&q=80"
+    ],
+    "colorVariants": [
+      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=90",
+      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=200&q=80",
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=200&q=80",
+      "https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=200&q=80"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "highlights": [
+      {
+        "label": "Brand",
+        "value": "AADI Premium"
+      },
+      {
+        "label": "Quality",
+        "value": "First Grade"
+      },
+      {
+        "label": "Return Policy",
+        "value": "7 Days Easy Return"
+      },
+      {
+        "label": "Warranty",
+        "value": "Assured Quality"
+      }
+    ],
+    "backRoute": "/products/watches",
+    "similar": []
+  }
+}

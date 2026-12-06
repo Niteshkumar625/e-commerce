@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aadi Shop - Cart</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="add_to_card.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-a"></i>
+            </div>
+
+            <div class="logo-text">
+                <h2>AADI</h2>
+                <span>SHOP</span>
+            </div>
+        </div>
+
+        <nav class="menu">
+
+            <a href="Home.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-shirt"></i>
+                <span>Men</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-person-dress"></i>
+                <span>Women</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-child"></i>
+                <span>Kids</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-star"></i>
+                <span>New Arrivals</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-tag"></i>
+                <span>Offers</span>
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+                <span>Admin Profile</span>
+            </a>
+
+        </nav>
+
+        <hr>
+
+        <nav class="menu">
+
+            <a href="orders.html">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>My Orders</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-regular fa-heart"></i>
+                <span>Wishlist</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text"
+                    placeholder="Search for clothes, shoes, accessories...">
+
+            </div>
+
+            <div class="top-actions">
+
+                <span>
+                    <i class="fa-regular fa-user"></i>
+                    Login / Register
+                </span>
+
+                <span>
+                    <i class="fa-regular fa-heart"></i>
+                    Wishlist
+                </span>
+
+                <span class="cart-icon">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    <b id="cartCount">2</b>
+
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= CART CONTENT ================= -->
+
+        <section class="cart-page">
+
+            <div class="cart-heading">
+
+                <div>
+                    <h1>Shopping Cart</h1>
+                    <p>Review your items before checkout</p>
+                </div>
+
+                <span class="item-count">
+                    2 Items
+                </span>
+
+            </div>
+
+
+            <div class="cart-layout">
+
+
+                <!-- ================= LEFT ================= -->
+
+                <div class="cart-items">
+
+
+                    <!-- PRODUCT 1 -->
+
+                    <div class="cart-card">
+
+                        <img src="image/product1.jpg"
+                            alt="Product">
+
+                        <div class="product-info">
+
+                            <h2>Men's Premium T-Shirt</h2>
+
+                            <p class="category">
+                                Men's Clothing
+                            </p>
+
+                            <p class="size">
+                                Size: <b>M</b>
+                            </p>
+
+                            <div class="price">
+
+                                <strong>₹799</strong>
+
+                                <del>₹999</del>
+
+                                <span>20% OFF</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="quantity">
+
+                            <button onclick="decreaseQty(this)">
+                                −
+                            </button>
+
+                            <span>1</span>
+
+                            <button onclick="increaseQty(this)">
+                                +
+                            </button>
+
+                        </div>
+
+
+                        <button class="remove-btn"
+                            onclick="removeProduct(this)">
+
+                            <i class="fa-regular fa-trash-can"></i>
+
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- PRODUCT 2 -->
+
+                    <div class="cart-card">
+
+                        <img src="image/product2.jpg"
+                            alt="Product">
+
+                        <div class="product-info">
+
+                            <h2>Women's Red Dress</h2>
+
+                            <p class="category">
+                                Women's Clothing
+                            </p>
+
+                            <p class="size">
+                                Size: <b>L</b>
+                            </p>
+
+                            <div class="price">
+
+                                <strong>₹1,299</strong>
+
+                                <del>₹1,699</del>
+
+                                <span>24% OFF</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="quantity">
+
+                            <button onclick="decreaseQty(this)">
+                                −
+                            </button>
+
+                            <span>1</span>
+
+                            <button onclick="increaseQty(this)">
+                                +
+                            </button>
+
+                        </div>
+
+
+                        <button class="remove-btn"
+                            onclick="removeProduct(this)">
+
+                            <i class="fa-regular fa-trash-can"></i>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- CONTINUE SHOPPING -->
+
+                    <a href="Home.html"
+                        class="continue-shopping">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                        Continue Shopping
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- ================= RIGHT ================= -->
+
+                <div class="summary-card">
+
+                    <h2>Order Summary</h2>
+
+
+                    <div class="summary-row">
+
+                        <span>Subtotal</span>
+
+                        <strong id="subtotal">
+                            ₹2,098
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Discount</span>
+
+                        <strong class="discount">
+                            -₹600
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Delivery</span>
+
+                        <strong class="free">
+                            FREE
+                        </strong>
+
+                    </div>
+
+
+                    <div class="coupon-box">
+
+                        <input type="text"
+                            placeholder="Enter coupon code">
+
+                        <button>
+                            Apply
+                        </button>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <div class="total-row">
+
+                        <span>Total</span>
+
+                        <strong>
+                            ₹1,498
+                        </strong>
+
+                    </div>
+
+
+                    <button class="checkout-btn"
+                        onclick="goCheckout()">
+
+                        Proceed to Checkout
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+
+                    <div class="secure">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        Secure & Safe Payment
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="add_to_card.js"></script>
+
+</body>
+
+</html>

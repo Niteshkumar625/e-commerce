@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aadi Shop - Checkout</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="payment.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <a href="#" class="brand">
+
+            <img src="../home_page/image/Aadi_Shop_Logo.png"
+                alt="Aadi Shop Logo">
+
+        </a>
+
+        <div class="secure">
+
+            <i class="fa-solid fa-lock"></i>
+
+            Secure Checkout
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="checkout-container">
+
+
+        <!-- LEFT SIDE -->
+
+        <section class="checkout-left">
+
+
+            <!-- DELIVERY ADDRESS -->
+
+            <div class="card">
+
+                <div class="section-title">
+
+                    <div class="title-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div>
+                        <h2>Delivery Address</h2>
+
+                        <p>
+                            Where should we deliver your order?
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="address-box">
+
+                    <div class="address-top">
+
+                        <strong>Rahul Kumar</strong>
+
+                        <span class="address-tag">
+                            HOME
+                        </span>
+
+                    </div>
+
+                    <p>
+                        House No. 25, Main Road,
+                        Patna, Bihar - 800001
+                    </p>
+
+                    <span class="phone">
+                        <i class="fa-solid fa-phone"></i>
+                        +91 XXXXX XXXXX
+                    </span>
+
+                    <button class="change-btn">
+                        Change Address
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCTS -->
+
+            <div class="card">
+
+                <div class="section-title">
+
+                    <div class="title-icon">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+
+                    <div>
+                        <h2>Your Products</h2>
+
+                        <p>
+                            2 items in your order
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT 1 -->
+
+                <div class="product">
+
+                    <div class="product-image">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>Premium T-Shirt</h3>
+
+                        <p>
+                            Size: L &nbsp; | &nbsp;
+                            Color: Black
+                        </p>
+
+                        <span>
+                            Qty: 1
+                        </span>
+
+                    </div>
+
+                    <strong class="price">
+                        ₹799
+                    </strong>
+
+                </div>
+
+
+                <!-- PRODUCT 2 -->
+
+                <div class="product">
+
+                    <div class="product-image">
+                        <i class="fa-solid fa-person"></i>
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>Classic Blue Jeans</h3>
+
+                        <p>
+                            Size: 32 &nbsp; | &nbsp;
+                            Color: Blue
+                        </p>
+
+                        <span>
+                            Qty: 1
+                        </span>
+
+                    </div>
+
+                    <strong class="price">
+                        ₹1,299
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYMENT -->
+
+            <div class="card">
+
+                <div class="section-title">
+
+                    <div class="title-icon">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+
+                    <div>
+                        <h2>Payment Method</h2>
+
+                        <p>
+                            Choose how you want to pay
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- PAYMENT OPTIONS -->
+
+                <div class="payment-options">
+
+
+                    <!-- UPI -->
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="upi"
+                            checked>
+
+                        <div class="payment-icon upi">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+
+                        <div class="payment-info">
+
+                            <strong>UPI</strong>
+
+                            <span>
+                                Google Pay, PhonePe, Paytm
+                            </span>
+
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right arrow"></i>
+
+                    </label>
+
+
+                    <!-- CARD -->
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="card">
+
+                        <div class="payment-icon card-icon">
+                            <i class="fa-solid fa-credit-card"></i>
+                        </div>
+
+                        <div class="payment-info">
+
+                            <strong>Credit / Debit Card</strong>
+
+                            <span>
+                                Visa, Mastercard, RuPay
+                            </span>
+
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right arrow"></i>
+
+                    </label>
+
+
+                    <!-- NET BANKING -->
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="netbanking">
+
+                        <div class="payment-icon bank">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+
+                        <div class="payment-info">
+
+                            <strong>Net Banking</strong>
+
+                            <span>
+                                All major banks
+                            </span>
+
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right arrow"></i>
+
+                    </label>
+
+
+                    <!-- COD -->
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="cod">
+
+                        <div class="payment-icon cod">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                        </div>
+
+                        <div class="payment-info">
+
+                            <strong>Cash on Delivery</strong>
+
+                            <span>
+                                Pay when your order arrives
+                            </span>
+
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right arrow"></i>
+
+                    </label>
+
+                </div>
+
+
+                <!-- UPI DETAILS -->
+
+                <div id="upiBox" class="payment-details">
+
+                    <h3>UPI Payment</h3>
+
+                    <p>
+                        Enter your UPI ID
+                    </p>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-at"></i>
+
+                        <input
+                            type="text"
+                            placeholder="example@upi">
+
+                    </div>
+
+                </div>
+
+
+                <!-- CARD DETAILS -->
+
+                <div id="cardBox"
+                    class="payment-details hidden">
+
+                    <h3>Card Payment</h3>
+
+                    <p>
+                        Enter your card details
+                    </p>
+
+                    <div class="input-box">
+
+                        <i class="fa-regular fa-credit-card"></i>
+
+                        <input
+                            type="text"
+                            placeholder="Card Number">
+
+                    </div>
+
+                    <div class="two-input">
+
+                        <input
+                            type="text"
+                            placeholder="MM / YY">
+
+                        <input
+                            type="password"
+                            placeholder="CVV">
+
+                    </div>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            placeholder="Card Holder Name">
+
+                    </div>
+
+                </div>
+
+
+                <!-- NET BANKING -->
+
+                <div id="bankBox"
+                    class="payment-details hidden">
+
+                    <h3>Net Banking</h3>
+
+                    <p>
+                        Select your bank
+                    </p>
+
+                    <select>
+
+                        <option>
+                            Select Bank
+                        </option>
+
+                        <option>
+                            State Bank of India
+                        </option>
+
+                        <option>
+                            HDFC Bank
+                        </option>
+
+                        <option>
+                            ICICI Bank
+                        </option>
+
+                        <option>
+                            Punjab National Bank
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- COD -->
+
+                <div id="codBox"
+                    class="cod-message hidden">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>
+                            Cash on Delivery
+                        </strong>
+
+                        <p>
+                            Pay when your order is delivered
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDE -->
+
+        <aside class="summary-card">
+
+            <h2>Order Summary</h2>
+
+
+            <div class="summary-line">
+
+                <span>Subtotal</span>
+
+                <strong>
+                    ₹2,098
+                </strong>
+
+            </div>
+
+
+            <div class="summary-line">
+
+                <span>Delivery Fee</span>
+
+                <strong>
+                    ₹50
+                </strong>
+
+            </div>
+
+
+            <div class="summary-line discount">
+
+                <span>
+                    Discount
+                </span>
+
+                <strong>
+                    -₹0
+                </strong>
+
+            </div>
+
+
+            <div class="coupon">
+
+                <div class="coupon-input">
+
+                    <i class="fa-solid fa-tag"></i>
+
+                    <input
+                        type="text"
+                        placeholder="Coupon code">
+
+                </div>
+
+                <button>
+                    Apply
+                </button>
+
+            </div>
+
+
+            <div class="total">
+
+                <span>Total Amount</span>
+
+                <strong>
+                    ₹2,148
+                </strong>
+
+            </div>
+
+
+            <button
+                id="placeOrder"
+                class="place-order">
+
+                <span>
+                    Place Order
+                </span>
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+
+            <div class="secure-note">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <span>
+                    Your payment information is secure
+                </span>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+
+    <!-- SUCCESS POPUP -->
+
+    <div
+        class="success-popup"
+        id="successPopup">
+
+        <div class="success-box">
+
+            <div class="success-icon">
+
+                <i class="fa-solid fa-check"></i>
+
+            </div>
+
+            <h2>
+                Order Placed Successfully!
+            </h2>
+
+            <p>
+                Your order has been placed successfully.
+            </p>
+
+            <div class="order-number">
+
+                Order ID:
+                <strong>#ORD001</strong>
+
+            </div>
+
+            <button onclick="closePopup()">
+                View Order
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="payment.js"></script>
+
+</body>
+
+</html>
