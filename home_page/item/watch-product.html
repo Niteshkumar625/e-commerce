@@ -1,0 +1,1058 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AADI SHOP - Premium Watch</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#0b0f12;
+    color:#fff;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+    height:70px;
+    background:#11161a;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 5%;
+    border-bottom:1px solid #252a2e;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:800;
+    color:#f5bd55;
+    letter-spacing:1px;
+}
+
+.tagline{
+    font-size:11px;
+    color:#aaa;
+    margin-top:3px;
+}
+
+.search{
+    width:40%;
+    position:relative;
+}
+
+.search input{
+    width:100%;
+    padding:12px 45px 12px 18px;
+    border:none;
+    outline:none;
+    border-radius:6px;
+    background:#20262b;
+    color:white;
+    font-size:14px;
+}
+
+.search i{
+    position:absolute;
+    right:15px;
+    top:13px;
+    color:#f5bd55;
+}
+
+.header-icons{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.header-icons i{
+    font-size:19px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.header-icons i:hover{
+    color:#f5bd55;
+    transform:scale(1.15);
+}
+
+/* ================= BREADCRUMB ================= */
+
+.breadcrumb{
+    max-width:1250px;
+    margin:22px auto;
+    padding:0 20px;
+    color:#888;
+    font-size:13px;
+}
+
+.breadcrumb span{
+    color:#f5bd55;
+}
+
+/* ================= PRODUCT ================= */
+
+.product-container{
+    max-width:1250px;
+    margin:auto;
+    padding:20px;
+    display:grid;
+    grid-template-columns:48% 52%;
+    gap:30px;
+}
+
+/* LEFT */
+
+.product-images{
+    background:#11161a;
+    border-radius:12px;
+    padding:25px;
+    border:1px solid #252a2e;
+    min-height:600px;
+}
+
+.main-image{
+    height:440px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#151a1e;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.main-image img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    transition:.4s;
+}
+
+.main-image img:hover{
+    transform:scale(1.05);
+}
+
+.thumbnails{
+    display:flex;
+    gap:12px;
+    margin-top:18px;
+    overflow-x:auto;
+}
+
+.thumb{
+    width:75px;
+    height:75px;
+    flex-shrink:0;
+    background:#191f23;
+    border:1px solid #333;
+    border-radius:8px;
+    padding:5px;
+    cursor:pointer;
+}
+
+.thumb.active{
+    border:2px solid #f5bd55;
+}
+
+.thumb img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+/* ACTION BUTTONS */
+
+.action-buttons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:20px;
+}
+
+.action-buttons button{
+    padding:15px;
+    border:none;
+    border-radius:7px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.add-cart{
+    background:#f5bd55;
+    color:#111;
+}
+
+.buy-now{
+    background:#fff;
+    color:#111;
+}
+
+.action-buttons button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(245,189,85,.18);
+}
+
+/* ================= DETAILS ================= */
+
+.product-details{
+    padding:5px 10px;
+}
+
+.brand{
+    color:#f5bd55;
+    font-size:14px;
+    font-weight:bold;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.product-title{
+    font-size:29px;
+    line-height:1.3;
+    margin:8px 0;
+}
+
+.product-subtitle{
+    color:#aaa;
+    font-size:14px;
+}
+
+.rating-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:18px 0;
+}
+
+.rating{
+    background:#168542;
+    padding:6px 10px;
+    border-radius:5px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.rating i{
+    color:#fff;
+}
+
+.review-count{
+    color:#999;
+    font-size:13px;
+}
+
+.price-box{
+    padding:20px 0;
+    border-top:1px solid #252a2e;
+    border-bottom:1px solid #252a2e;
+}
+
+.price{
+    font-size:34px;
+    font-weight:800;
+}
+
+.old-price{
+    color:#777;
+    text-decoration:line-through;
+    margin-left:12px;
+    font-size:17px;
+}
+
+.discount{
+    color:#26d97f;
+    font-weight:bold;
+    margin-left:10px;
+}
+
+/* OFFER */
+
+.offer{
+    margin-top:20px;
+}
+
+.offer h3{
+    font-size:16px;
+    margin-bottom:12px;
+}
+
+.offer-box{
+    background:#151a1e;
+    border:1px solid #292f34;
+    padding:13px;
+    border-radius:7px;
+    margin-bottom:10px;
+}
+
+.offer-box i{
+    color:#f5bd55;
+    margin-right:8px;
+}
+
+.offer-box span{
+    color:#aaa;
+    font-size:13px;
+}
+
+/* COLOR */
+
+.section{
+    margin-top:23px;
+}
+
+.section-title{
+    font-size:15px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.colors{
+    display:flex;
+    gap:10px;
+}
+
+.color{
+    border:1px solid #444;
+    padding:10px 16px;
+    border-radius:6px;
+    cursor:pointer;
+    color:#ccc;
+}
+
+.color.selected{
+    border:2px solid #f5bd55;
+    color:#f5bd55;
+}
+
+/* QUANTITY */
+
+.quantity{
+    display:flex;
+    align-items:center;
+    width:max-content;
+    border:1px solid #444;
+    border-radius:6px;
+    overflow:hidden;
+}
+
+.quantity button{
+    width:38px;
+    height:38px;
+    border:none;
+    background:#191f23;
+    color:white;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.quantity span{
+    width:45px;
+    text-align:center;
+}
+
+/* DELIVERY */
+
+.delivery{
+    margin-top:25px;
+    padding:17px;
+    background:#151a1e;
+    border-radius:8px;
+}
+
+.delivery-title{
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.pincode{
+    display:flex;
+    gap:8px;
+}
+
+.pincode input{
+    width:150px;
+    padding:11px;
+    background:#0d1114;
+    border:1px solid #444;
+    color:white;
+    outline:none;
+    border-radius:5px;
+}
+
+.check-btn{
+    padding:0 18px;
+    border:none;
+    background:#f5bd55;
+    color:#111;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* FEATURES */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:18px;
+}
+
+.feature{
+    background:#151a1e;
+    padding:14px 8px;
+    text-align:center;
+    border-radius:7px;
+    font-size:12px;
+    color:#aaa;
+}
+
+.feature i{
+    display:block;
+    color:#f5bd55;
+    font-size:20px;
+    margin-bottom:7px;
+}
+
+/* ================= DESCRIPTION ================= */
+
+.info-section{
+    max-width:1250px;
+    margin:30px auto;
+    padding:25px;
+    background:#11161a;
+    border:1px solid #252a2e;
+    border-radius:12px;
+}
+
+.info-section h2{
+    color:#f5bd55;
+    margin-bottom:15px;
+}
+
+.info-section p{
+    color:#aaa;
+    line-height:1.7;
+    font-size:14px;
+}
+
+.spec-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:18px;
+}
+
+.spec-table td{
+    padding:13px;
+    border-bottom:1px solid #252a2e;
+}
+
+.spec-table td:first-child{
+    color:#888;
+    width:35%;
+}
+
+.spec-table td:last-child{
+    color:#ddd;
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    background:#f5bd55;
+    color:#111;
+    padding:15px 22px;
+    border-radius:7px;
+    font-weight:bold;
+    transform:translateY(100px);
+    opacity:0;
+    transition:.4s;
+    z-index:9999;
+}
+
+.toast.show{
+    transform:translateY(0);
+    opacity:1;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:850px){
+
+    .header{
+        padding:0 15px;
+    }
+
+    .search{
+        display:none;
+    }
+
+    .logo{
+        font-size:20px;
+    }
+
+    .header-icons{
+        gap:15px;
+    }
+
+    .breadcrumb{
+        margin:15px auto;
+    }
+
+    .product-container{
+        grid-template-columns:1fr;
+        padding:12px;
+        gap:20px;
+    }
+
+    .product-images{
+        min-height:auto;
+        padding:12px;
+    }
+
+    .main-image{
+        height:350px;
+    }
+
+    .product-details{
+        padding:5px;
+    }
+
+    .product-title{
+        font-size:23px;
+    }
+
+    .price{
+        font-size:28px;
+    }
+
+    .features{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .info-section{
+        margin:15px 12px;
+        padding:18px;
+    }
+}
+
+@media(max-width:480px){
+
+    .header{
+        height:60px;
+    }
+
+    .header-icons i{
+        font-size:16px;
+    }
+
+    .main-image{
+        height:290px;
+    }
+
+    .product-title{
+        font-size:20px;
+    }
+
+    .action-buttons{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .action-buttons button{
+        padding:13px 5px;
+        font-size:13px;
+    }
+
+    .features{
+        gap:5px;
+    }
+
+    .feature{
+        padding:10px 4px;
+        font-size:10px;
+    }
+
+    .feature i{
+        font-size:17px;
+    }
+
+    .pincode input{
+        width:100%;
+    }
+
+    .pincode{
+        flex-wrap:wrap;
+    }
+
+    .check-btn{
+        height:40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div>
+        <div class="logo">AADI SHOP</div>
+        <div class="tagline">Fashion | Quality | Best Price</div>
+    </div>
+
+    <div class="search">
+        <input type="text" placeholder="Search watches, products...">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+
+    <div class="header-icons">
+        <i class="fa-regular fa-heart" onclick="showToast('Wishlist opened ❤️')"></i>
+        <i class="fa-solid fa-cart-shopping" onclick="showToast('Cart opened 🛒')"></i>
+        <i class="fa-regular fa-user"></i>
+    </div>
+
+</header>
+
+
+<!-- BREADCRUMB -->
+
+<div class="breadcrumb">
+    Home / Watches / Premium Watches /
+    <span>Chronograph Watch</span>
+</div>
+
+
+<!-- PRODUCT -->
+
+<section class="product-container">
+
+    <!-- LEFT IMAGE -->
+
+    <div class="product-images">
+
+        <div class="main-image">
+            <img id="mainImage"
+            src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=90"
+            alt="Premium Watch">
+        </div>
+
+        <div class="thumbnails">
+
+            <div class="thumb active"
+                 onclick="changeImage(this,'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=90')">
+                <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=200&q=80">
+            </div>
+
+            <div class="thumb"
+                 onclick="changeImage(this,'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=90')">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=200&q=80">
+            </div>
+
+            <div class="thumb"
+                 onclick="changeImage(this,'https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=900&q=90')">
+                <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=200&q=80">
+            </div>
+
+            <div class="thumb"
+                 onclick="changeImage(this,'https://images.unsplash.com/photo-1495857000853-fe46c8aefc30?auto=format&fit=crop&w=900&q=90')">
+                <img src="https://images.unsplash.com/photo-1495857000853-fe46c8aefc30?auto=format&fit=crop&w=200&q=80">
+            </div>
+
+        </div>
+
+        <div class="action-buttons">
+            <button class="add-cart" onclick="addCart()">
+                <i class="fa-solid fa-cart-shopping"></i>
+                ADD TO CART
+            </button>
+
+            <button class="buy-now" onclick="buyNow()">
+                <i class="fa-solid fa-bolt"></i>
+                BUY NOW
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT DETAILS -->
+
+    <div class="product-details">
+
+        <div class="brand">AADI PREMIUM</div>
+
+        <h1 class="product-title">
+            Luxury Chronograph Analog Watch for Men
+        </h1>
+
+        <p class="product-subtitle">
+            Premium stainless steel strap | Water resistant | Elegant design
+        </p>
+
+
+        <div class="rating-row">
+
+            <div class="rating">
+                4.5 <i class="fa-solid fa-star"></i>
+            </div>
+
+            <div class="review-count">
+                1,245 Ratings & 328 Reviews
+            </div>
+
+        </div>
+
+
+        <div class="price-box">
+
+            <span class="price">₹1,999</span>
+
+            <span class="old-price">₹4,999</span>
+
+            <span class="discount">60% OFF</span>
+
+        </div>
+
+
+        <!-- OFFERS -->
+
+        <div class="offer">
+
+            <h3>Available Offers</h3>
+
+            <div class="offer-box">
+                <i class="fa-solid fa-tag"></i>
+                <b>Special Price</b>
+                <span> Get extra ₹200 off on this product.</span>
+            </div>
+
+            <div class="offer-box">
+                <i class="fa-solid fa-credit-card"></i>
+                <b>Bank Offer</b>
+                <span> 10% instant discount on selected cards.</span>
+            </div>
+
+            <div class="offer-box">
+                <i class="fa-solid fa-truck-fast"></i>
+                <b>Free Delivery</b>
+                <span> Free delivery available on this product.</span>
+            </div>
+
+        </div>
+
+
+        <!-- COLOR -->
+
+        <div class="section">
+
+            <div class="section-title">
+                Color
+            </div>
+
+            <div class="colors">
+
+                <div class="color selected"
+                     onclick="selectColor(this)">
+                    Black
+                </div>
+
+                <div class="color"
+                     onclick="selectColor(this)">
+                    Silver
+                </div>
+
+                <div class="color"
+                     onclick="selectColor(this)">
+                    Gold
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUANTITY -->
+
+        <div class="section">
+
+            <div class="section-title">
+                Quantity
+            </div>
+
+            <div class="quantity">
+
+                <button onclick="decrease()">−</button>
+
+                <span id="quantity">1</span>
+
+                <button onclick="increase()">+</button>
+
+            </div>
+
+        </div>
+
+
+        <!-- DELIVERY -->
+
+        <div class="delivery">
+
+            <div class="delivery-title">
+                <i class="fa-solid fa-location-dot"></i>
+                Delivery
+            </div>
+
+            <div class="pincode">
+
+                <input
+                    type="text"
+                    id="pincode"
+                    maxlength="6"
+                    placeholder="Enter Pincode">
+
+                <button class="check-btn"
+                        onclick="checkDelivery()">
+                    Check
+                </button>
+
+            </div>
+
+            <p id="deliveryMessage"
+               style="margin-top:10px;color:#aaa;font-size:12px;">
+            </p>
+
+        </div>
+
+
+        <!-- FEATURES -->
+
+        <div class="features">
+
+            <div class="feature">
+                <i class="fa-solid fa-rotate-left"></i>
+                7 Days Return
+            </div>
+
+            <div class="feature">
+                <i class="fa-solid fa-shield-halved"></i>
+                1 Year Warranty
+            </div>
+
+            <div class="feature">
+                <i class="fa-solid fa-lock"></i>
+                Secure Payment
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DESCRIPTION -->
+
+<section class="info-section">
+
+    <h2>Product Details</h2>
+
+    <p>
+        Elevate your everyday style with the AADI Premium Chronograph Watch.
+        Designed with a premium stainless-steel strap and elegant dial,
+        this watch combines modern fashion with reliable performance.
+        It is suitable for casual, office and special occasions.
+    </p>
+
+    <table class="spec-table">
+
+        <tr>
+            <td>Brand</td>
+            <td>AADI Premium</td>
+        </tr>
+
+        <tr>
+            <td>Model</td>
+            <td>AP-CG01</td>
+        </tr>
+
+        <tr>
+            <td>Dial Shape</td>
+            <td>Round</td>
+        </tr>
+
+        <tr>
+            <td>Display</td>
+            <td>Analog</td>
+        </tr>
+
+        <tr>
+            <td>Strap Material</td>
+            <td>Stainless Steel</td>
+        </tr>
+
+        <tr>
+            <td>Water Resistance</td>
+            <td>3 ATM</td>
+        </tr>
+
+        <tr>
+            <td>Warranty</td>
+            <td>1 Year Manufacturer Warranty</td>
+        </tr>
+
+        <tr>
+            <td>Suitable For</td>
+            <td>Men</td>
+        </tr>
+
+    </table>
+
+</section>
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast">
+    Added to Cart ✓
+</div>
+
+
+<script>
+
+/* ================= IMAGE ================= */
+
+function changeImage(element, image){
+
+    document.getElementById("mainImage").src = image;
+
+    document.querySelectorAll(".thumb")
+    .forEach(t => t.classList.remove("active"));
+
+    element.classList.add("active");
+}
+
+
+/* ================= QUANTITY ================= */
+
+let quantity = 1;
+
+function increase(){
+
+    if(quantity < 10){
+        quantity++;
+        document.getElementById("quantity").innerText = quantity;
+    }
+}
+
+function decrease(){
+
+    if(quantity > 1){
+        quantity--;
+        document.getElementById("quantity").innerText = quantity;
+    }
+}
+
+
+/* ================= COLOR ================= */
+
+function selectColor(element){
+
+    document.querySelectorAll(".color")
+    .forEach(c => c.classList.remove("selected"));
+
+    element.classList.add("selected");
+}
+
+
+/* ================= CART ================= */
+
+function addCart(){
+
+    localStorage.setItem("watchAddedToCart","true");
+
+    showToast("Watch added to cart ✓");
+}
+
+
+/* ================= BUY NOW ================= */
+
+function buyNow(){
+
+    localStorage.setItem("watchQuantity",quantity);
+
+    /*
+       Later yahan checkout.html connect kar sakte ho.
+    */
+
+    showToast("Proceeding to checkout ⚡");
+
+    setTimeout(() => {
+        window.location.href = "checkout.html";
+    },1000);
+}
+
+
+/* ================= DELIVERY ================= */
+
+function checkDelivery(){
+
+    let pin = document.getElementById("pincode").value;
+    let message = document.getElementById("deliveryMessage");
+
+    if(pin.length !== 6 || isNaN(pin)){
+
+        message.innerText =
+        "Please enter a valid 6-digit pincode.";
+
+        message.style.color = "#ff7777";
+
+        return;
+    }
+
+    message.innerText =
+    "Delivery available. Expected delivery in 3-5 days ✓";
+
+    message.style.color = "#26d97f";
+}
+
+
+/* ================= TOAST ================= */
+
+function showToast(text){
+
+    let toast = document.getElementById("toast");
+
+    toast.innerText = text;
+
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    },2000);
+}
+
+</script>
+
+</body>
+</html>
+```

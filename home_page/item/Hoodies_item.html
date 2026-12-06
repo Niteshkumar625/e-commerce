@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AADI SHOP - Product Details</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+        }
+
+        /* =====================================================
+                         MAIN PRODUCT
+        ===================================================== */
+
+        .Recently {
+            max-width: 1250px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 25px;
+            display: grid;
+            grid-template-columns: 52% 48%;
+            gap: 30px;
+            border-radius: 10px;
+        }
+
+
+        /* =====================================================
+                         LEFT SIDE
+        ===================================================== */
+
+        .recent-left {
+            display: flex;
+            gap: 15px;
+        }
+
+
+        /* SMALL IMAGES */
+
+        .small-images {
+            width: 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .small-images img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            padding: 5px;
+            cursor: pointer;
+            background: white;
+            transition: .2s;
+        }
+
+        .small-images img:hover {
+            border: 2px solid #f5bd55;
+        }
+
+        .small-images img.active {
+            border: 2px solid #f5bd55;
+        }
+
+
+        /* BIG IMAGE */
+
+        .main-image {
+            flex: 1;
+            height: 560px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 20px;
+            transition: .3s;
+        }
+
+
+        /* =====================================================
+                         RIGHT SIDE
+        ===================================================== */
+
+        .recent-right {
+            padding: 5px 10px;
+        }
+
+        .brand {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .recent-right h1 {
+            font-size: 25px;
+            line-height: 1.35;
+            margin-bottom: 12px;
+        }
+
+
+        /* COLOR */
+
+        .color-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin: 15px 0 10px;
+        }
+
+        .color-images {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .color-images img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            padding: 3px;
+        }
+
+        .color-images img:hover {
+            border: 2px solid #f5bd55;
+        }
+
+
+        /* PRICE */
+
+        .price {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .old-price {
+            font-size: 17px;
+            color: #777;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+
+        .discount {
+            font-size: 15px;
+            color: #008c45;
+            margin-left: 10px;
+        }
+
+
+        .offer {
+            color: #008c45;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+
+        /* RATING */
+
+        .rating {
+            display: inline-block;
+            background: #008c45;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .rating span {
+            background: transparent;
+            color: #777;
+            margin-left: 8px;
+        }
+
+
+        /* =====================================================
+                         SIZE
+        ===================================================== */
+
+        .size-section {
+            margin-top: 25px;
+        }
+
+        .size-section h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .sizes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .sizes button {
+            background: white;
+            border: 1px solid #aaa;
+            padding: 9px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .sizes button:hover {
+            border-color: #f5bd55;
+            color: #b57900;
+        }
+
+
+        /* =====================================================
+                         DELIVERY
+        ===================================================== */
+
+        .delivery {
+            margin-top: 25px;
+            padding: 15px;
+            background: #fafafa;
+            border: 1px solid #eee;
+            border-radius: 7px;
+        }
+
+        .delivery h3 {
+            margin-bottom: 12px;
+        }
+
+        .delivery input {
+            padding: 10px;
+            width: 180px;
+            border: 1px solid #aaa;
+            outline: none;
+        }
+
+        .delivery button {
+            padding: 10px 18px;
+            border: none;
+            background: #111;
+            color: white;
+            cursor: pointer;
+        }
+
+        .delivery p {
+            margin-top: 10px;
+            color: #555;
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+                         HIGHLIGHTS
+        ===================================================== */
+
+        .highlights {
+            margin-top: 25px;
+        }
+
+        .highlights h3 {
+            margin-bottom: 15px;
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .highlight-grid div {
+            background: #fafafa;
+            padding: 12px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+        }
+
+        .highlight-grid span {
+            display: block;
+            color: #777;
+            font-size: 12px;
+        }
+
+        .highlight-grid b {
+            display: block;
+            margin-top: 5px;
+        }
+
+
+        /* =====================================================
+                         BUTTONS
+        ===================================================== */
+
+        .product-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .product-buttons button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .add-cart {
+            background: #f5bd55;
+            color: #111;
+        }
+
+        .buy-now {
+            background: #111;
+            color: white;
+        }
+
+        .product-buttons button:hover {
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+                         SIMILAR PRODUCTS
+        ===================================================== */
+
+        .similar-title {
+            max-width: 1250px;
+            margin: 30px auto 15px;
+            padding: 0 10px;
+        }
+
+        .similar-products {
+            max-width: 1250px;
+            margin: auto;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            position: relative;
+            transition: .3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,.1);
+        }
+
+        .product-image {
+            height: 210px;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .product-card .discount {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background: #e53935;
+            color: white;
+            padding: 4px 7px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .wishlist {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 19px;
+            cursor: pointer;
+        }
+
+        .product-card h3 {
+            font-size: 15px;
+            margin: 10px 0;
+        }
+
+        .product-card .price {
+            font-size: 18px;
+        }
+
+        .cart-btn {
+            width: 100%;
+            padding: 10px;
+            background: #111;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+                         FOOTER
+        ===================================================== */
+
+        .aadi-footer {
+            margin-top: 50px;
+            background: #111;
+            color: white;
+            padding: 45px 6% 20px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+            gap: 35px;
+        }
+
+        .footer-logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #f5bd55;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand p {
+            color: #aaa;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .footer-column h3,
+        .footer-contact h3 {
+            margin-bottom: 15px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #aaa;
+            text-decoration: none;
+            margin: 9px 0;
+            font-size: 14px;
+        }
+
+        .footer-column a:hover {
+            color: #f5bd55;
+        }
+
+        .footer-contact p {
+            color: #aaa;
+            margin: 12px 0;
+            font-size: 14px;
+        }
+
+        .footer-contact i {
+            color: #f5bd55;
+            margin-right: 8px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            color: white;
+            text-decoration: none;
+            width: 35px;
+            height: 35px;
+            border: 1px solid #444;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .footer-social a:hover {
+            color: #f5bd55;
+            border-color: #f5bd55;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            margin-top: 35px;
+            padding-top: 20px;
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+                         MOBILE
+        ===================================================== */
+
+        @media(max-width: 900px) {
+
+            .Recently {
+                grid-template-columns: 1fr;
+                margin: 10px;
+            }
+
+            .similar-products {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-top {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+
+        @media(max-width: 600px) {
+
+            .Recently {
+                padding: 12px;
+            }
+
+            .recent-left {
+                flex-direction: column;
+            }
+
+            .main-image {
+                height: 400px;
+                order: 1;
+            }
+
+            .small-images {
+                width: 100%;
+                flex-direction: row;
+                overflow-x: auto;
+                order: 2;
+            }
+
+            .small-images img {
+                min-width: 70px;
+            }
+
+            .recent-right h1 {
+                font-size: 20px;
+            }
+
+            .highlight-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .similar-products {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 7px;
+            }
+
+            .product-image {
+                height: 130px;
+            }
+
+            .product-card {
+                padding: 6px;
+            }
+
+            .product-card h3 {
+                font-size: 12px;
+            }
+
+            .product-card .price {
+                font-size: 15px;
+            }
+
+            .cart-btn {
+                font-size: 11px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+                     PRODUCT SECTION
+========================================================= -->
+
+<div class="Recently">
+
+
+    <!-- ================= LEFT ================= -->
+
+    <div class="recent-left">
+
+
+        <!-- SMALL IMAGES -->
+
+        <div class="small-images">
+
+            <img class="active"
+                src="../product/Hoodies_image/image1.png"
+                onclick="openImage(this)">
+
+            <img
+                src="../product/Hoodies_image/imaged2.png"
+                onclick="openImage(this)">
+
+            <img
+                src="../product/Hoodies_image/imaged3.png"
+                onclick="openImage(this)">
+
+            <img
+                src="../product/Hoodies_image/imaged4.png"
+                onclick="openImage(this)">
+
+        </div>
+
+ 
+        <!-- BIG IMAGE -->
+
+        <div class="main-image">
+
+            <img
+                id="mainProductImage"
+                src="../product/Hoodies_image/image1.png"
+                alt="Product">
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ================= RIGHT ================= -->
+
+    <div class="recent-right">
+
+
+        <div class="brand">
+            AADI SHOP
+        </div>
+
+
+        <h1>
+            Men's Regular Fit Solid Spread Collar Casual Shirt
+        </h1>
+
+
+        <!-- COLOR -->
+
+        <div class="color-title">
+            Select Color: Black
+        </div>
+
+
+        <div class="color-images">
+
+            <img
+                src="../product/Hoodies_image/image1.png"
+                onclick="openImage(this)">
+
+            <img
+                src="../product/Hoodies_image/image5.png"
+                onclick="openImage(this)">
+
+            <img
+                src="../product/Hoodies_image/image6.png"
+                onclick="openImage(this)">
+
+            <img
+                src="../product/Hoodies_image/image15.png"
+                onclick="openImage(this)">
+
+            <img
+                src="../product/Hoodies_image/image10.png"
+                onclick="openImage(this)">
+
+            <img
+                src="../product/Hoodies_image/image9.png"
+                onclick="openImage(this)">
+
+        </div>
+
+
+        <!-- PRICE -->
+
+        <div class="price">
+
+            ₹799
+
+            <span class="old-price">
+                ₹1,499
+            </span>
+
+            <span class="discount">
+                47% OFF
+            </span>
+
+        </div>
+
+
+        <p class="offer">
+            ₹40 extra discount on this product
+        </p>
+
+
+        <!-- RATING -->
+
+        <div class="rating">
+            ⭐ 4.3
+            <span>
+                (128 Reviews)
+            </span>
+        </div>
+
+
+
+        <!-- SIZE -->
+
+        <div class="size-section">
+
+            <h3>
+                Select Size
+            </h3>
+
+            <div class="sizes">
+
+                <button>0 - 6 month</button>
+
+                <button>6 - 12 Months</button>
+
+                <button>1 - 2 years</button>
+
+                <button>2 - 3 years</button>
+
+                <button>3 - 4 years</button>
+
+                <button>4 - 5 years</button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- DELIVERY -->
+
+        <div class="delivery">
+
+            <h3>
+                Delivery Details
+            </h3>
+
+            <input
+                type="text"
+                id="pincode"
+                placeholder="Enter Pincode"
+                maxlength="6">
+
+            <button onclick="checkPincode()">
+                Check
+            </button>
+
+            <p id="deliveryMessage">
+                🚚 Free delivery available
+            </p>
+
+            <p>
+                📦 Delivery by 20 Sep
+            </p>
+
+        </div>
+
+
+
+        <!-- HIGHLIGHTS -->
+
+        <div class="highlights">
+
+            <h3>
+                Product Highlights
+            </h3>
+
+            <div class="highlight-grid">
+
+                <div>
+                    <span>Pack of</span>
+                    <b>1</b>
+                </div>
+
+                <div>
+                    <span>Fabric</span>
+                    <b>Cotton Blend</b>
+                </div>
+
+                <div>
+                    <span>Fit</span>
+                    <b>Regular</b>
+                </div>
+
+                <div>
+                    <span>Pattern</span>
+                    <b>Solid</b>
+                </div>
+
+                <div>
+                    <span>Color</span>
+                    <b>Black</b>
+                </div>
+
+                <div>
+                    <span>Collar</span>
+                    <b>Pink Collar</b>
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- BUTTONS -->
+
+        <div class="product-buttons">
+
+            <button
+                class="add-cart"
+                onclick="addToCart()">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                Add to Cart
+
+            </button>
+
+
+            <button
+                class="buy-now"
+                onclick="buyNow()">
+
+                Buy Now
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+                     SIMILAR PRODUCTS
+========================================================= -->
+
+<h2 class="similar-title">
+    Similar Products
+</h2>
+
+
+<div class="similar-products">
+
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product-card">
+
+        <div class="product-image">
+
+            <a href="../product/Hoodies_product.html">
+
+                <img
+                    src="../product/Hoodies_image/image23.png"
+                    alt="Jeans">
+
+            </a>
+
+            <div class="discount">
+                -25%
+            </div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>
+            Men & Women Full Sleeve Graphic Print Hooded Sweatshirt
+        </h3>
+
+        <div class="price">
+            ₹699
+            <span class="old-price">
+                ₹999
+            </span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(76)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 2 -->
+
+    <div class="product-card">
+
+        <div class="product-image">
+
+            <img
+                src="../product/Hoodies_image/image22.png">
+
+            <div class="discount">
+                -25%
+            </div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>
+            Preeo Men & Women Full Sleeve Graphic Print Hooded Sweatshirt
+        </h3>
+
+        <div class="price">
+            ₹999
+            <span class="old-price">
+                ₹1,299
+            </span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(76)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 3 -->
+
+    <div class="product-card">
+
+        <div class="product-image">
+
+            <img
+                src="../product/Hoodies_image/image21.png">
+
+            <div class="discount">
+                -25%
+            </div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>
+            KCON Men & Women Full Sleeve Printed Hooded Sweatshirt
+        </h3>
+
+        <div class="price">
+            ₹480
+            <span class="old-price">
+                ₹999
+            </span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(76)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 4 -->
+
+    <div class="product-card">
+
+        <div class="product-image">
+
+            <img
+                src="../product/Hoodies_image/image20.png">
+
+            <div class="discount">
+                -25%
+            </div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>
+            Men & Women Full Sleeve Printed Hooded Sweatshirt
+        </h3>
+
+        <div class="price">
+            ₹442
+            <span class="old-price">
+                ₹1,299
+            </span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(76)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 5 -->
+
+    <div class="product-card">
+
+        <div class="product-image">
+
+            <img
+                src="../product/Hoodies_image/image19.png">
+
+            <div class="discount">
+                -25%
+            </div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>
+           Avora Men & Women Full Sleeve Printed Hooded Sweatshirt
+        </h3>
+
+        <div class="price">
+            ₹300
+            <span class="old-price">
+                ₹999
+            </span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(76)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+                         FOOTER
+========================================================= -->
+
+<footer class="aadi-footer">
+
+    <div class="footer-top">
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+                AADI SHOP
+            </div>
+
+            <p>
+                Your trusted online shopping destination.
+                Quality products, great prices and fast delivery.
+            </p>
+
+            <div class="footer-social">
+
+                <a href="#">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>
+                Quick Links
+            </h3>
+
+            <a href="Home.html">
+                Home
+            </a>
+
+            <a href="#">
+                About Us
+            </a>
+
+            <a href="#">
+                Contact Us
+            </a>
+
+            <a href="#">
+                Our Products
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>
+                Help & Support
+            </h3>
+
+            <a href="#">
+                Payments
+            </a>
+
+            <a href="#">
+                Shipping
+            </a>
+
+            <a href="#">
+                Cancellation & Returns
+            </a>
+
+            <a href="#">
+                FAQ
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>
+                Policies
+            </h3>
+
+            <a href="#">
+                Privacy Policy
+            </a>
+
+            <a href="#">
+                Terms Of Use
+            </a>
+
+            <a href="#">
+                Security
+            </a>
+
+            <a href="#">
+                Refund Policy
+            </a>
+
+        </div>
+
+
+        <div class="footer-contact">
+
+            <h3>
+                Contact Us
+            </h3>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Bihar, India
+            </p>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                +91 9608370625
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                nitesh23467876@gmail.com
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        © 2026 <b>AADI SHOP</b>. All Rights Reserved.
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================================
+                         JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* =====================================================
+              SMALL IMAGE → BIG IMAGE
+===================================================== */
+
+function openImage(image) {
+
+    // Main image ko select karo
+    const mainImage =
+        document.getElementById("mainProductImage");
+
+
+    // Click ki hui image ka src
+    mainImage.src = image.src;
+
+
+    // Sabhi thumbnail se active remove karo
+    document
+        .querySelectorAll(".small-images img")
+        .forEach(function(img) {
+
+            img.classList.remove("active");
+
+        });
+
+
+    // Click ki hui thumbnail ko active karo
+    image.classList.add("active");
+
+}
+
+
+
+/* =====================================================
+                  PINCODE
+===================================================== */
+
+function checkPincode() {
+
+    const pin =
+        document.getElementById("pincode").value;
+
+    const message =
+        document.getElementById("deliveryMessage");
+
+
+    if (pin.length !== 6 || isNaN(pin)) {
+
+        message.innerText =
+            "❌ Please enter a valid 6-digit pincode.";
+
+        message.style.color = "red";
+
+        return;
+
+    }
+
+
+    message.innerText =
+        "✓ Delivery available at your location.";
+
+    message.style.color = "green";
+
+}
+
+
+
+/* =====================================================
+                     CART
+===================================================== */
+
+function addToCart() {
+
+    alert("Product added to cart ✓");
+
+}
+
+
+
+/* =====================================================
+                    BUY NOW
+===================================================== */
+
+function buyNow() {
+
+    alert("Proceeding to Buy Now...");
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
