@@ -1,0 +1,348 @@
+
+/* =====================================
+   AADI SHOP - PREMIUM PURCHASE CARDS
+===================================== */
+
+.shop-products {
+    width: 100%;
+    padding: 30px 22px;
+    background: #fff;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.shop-products h2 {
+    position: relative;
+    margin: 0 0 28px;
+    padding-bottom: 13px;
+    color: #111;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.shop-products h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 65px;
+    height: 3px;
+    border-radius: 5px;
+    background: #d6a447;
+}
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Product Card */
+.shop-card {
+    min-width: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 11px;
+    overflow: hidden;
+
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.045);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.shop-card:hover {
+    transform: translateY(-5px);
+    border-color: #dfc18a;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.11);
+}
+
+/* Image Container */
+.shop-image-box {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #f7f7f7;
+}
+
+.shop-image-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 7px;
+    box-sizing: border-box;
+    object-fit: contain;
+    transition: transform 0.35s ease;
+}
+
+.shop-card:hover .shop-image-box img {
+    transform: scale(1.06);
+}
+
+/* Discount Badge */
+.discount-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+
+    padding: 6px 9px;
+    color: #fff;
+    background: #b42318;
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* Product Information */
+.shop-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 5px 2px 2px;
+}
+
+.shop-category {
+    align-self: flex-start;
+    margin: 11px 0 4px;
+    padding: 5px 9px;
+
+    color: #8a641e;
+    background: #fbf4e5;
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.shop-card h3 {
+    margin: 7px 0;
+    color: #1c1c1c;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Price Row */
+.shop-prices {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 7px 0 12px;
+}
+
+.current-price {
+    color: #111;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.shop-prices del {
+    color: #999;
+    font-size: 13px;
+}
+
+/* Quantity Selector */
+.shop-quantity {
+    width: 100%;
+    height: 38px;
+    margin: auto 0 10px;
+    padding: 0 10px;
+
+    color: #222;
+    background: #fff;
+    border: 1px solid #dedede;
+    border-radius: 6px;
+    box-sizing: border-box;
+
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.shop-quantity:focus {
+    border-color: #c89545;
+}
+
+/* Purchase Buttons */
+.shop-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.shop-actions button {
+    width: 100%;
+    min-height: 41px;
+    padding: 10px 8px;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: background 0.25s ease,
+                color 0.25s ease,
+                transform 0.2s ease,
+                border-color 0.25s ease;
+}
+
+/* Add to Cart */
+.add-cart-btn {
+    color: #171717;
+    background: #fff;
+    border: 1px solid #c89545;
+}
+
+.add-cart-btn:hover {
+    color: #fff;
+    background: #222;
+    border-color: #222;
+}
+
+/* Buy Now */
+.buy-now-btn {
+    color: #111;
+    background: linear-gradient(135deg, #f5d58b, #d6a447);
+    border: 1px solid #d6a447;
+}
+
+.buy-now-btn:hover {
+    background: linear-gradient(135deg, #eac36c, #c89535);
+    box-shadow: 0 4px 12px rgba(200, 149, 69, 0.22);
+    transform: translateY(-1px);
+}
+
+.shop-actions button:active {
+    transform: scale(0.98);
+}
+
+.shop-actions button:focus-visible {
+    outline: 2px solid #111;
+    outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+    .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .shop-image-box {
+        height: 195px;
+    }
+}
+
+/* Small Tablet */
+@media (max-width: 800px) {
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .shop-products {
+        padding: 22px 14px;
+    }
+
+    .shop-image-box {
+        height: 175px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .shop-products {
+        padding: 18px 10px;
+    }
+
+    .shop-products h2 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .shop-card {
+        padding: 8px;
+        border-radius: 10px;
+    }
+
+    .shop-image-box {
+        height: 150px;
+    }
+
+    .shop-card h3 {
+        font-size: 13px;
+    }
+
+    .current-price {
+        font-size: 16px;
+    }
+
+    .shop-prices {
+        gap: 6px;
+    }
+
+    .shop-actions button {
+        min-height: 38px;
+        font-size: 12px;
+    }
+
+    .shop-quantity {
+        height: 35px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 350px) {
+    .product-grid {
+        gap: 8px;
+    }
+
+    .shop-image-box {
+        height: 120px;
+    }
+
+    .shop-card h3 {
+        font-size: 12px;
+    }
+
+    .current-price {
+        font-size: 14px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .shop-card,
+    .shop-image-box img,
+    .shop-actions button,
+    .shop-quantity {
+        transition: none;
+    }
+
+    .shop-card:hover,
+    .shop-card:hover .shop-image-box img {
+        transform: none;
+    }
+}

@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AADI SHOP | Laptops</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    color:#111;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:#fff;
+    border-bottom:1px solid #ddd;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.navbar{
+    max-width:1500px;
+    margin:auto;
+    padding:18px 25px;
+
+    display:flex;
+    align-items:center;
+    gap:30px;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:1px;
+    white-space:nowrap;
+}
+
+.logo span{
+    color:#777;
+}
+
+.search{
+    flex:1;
+    max-width:650px;
+    position:relative;
+}
+
+.search input{
+    width:100%;
+    height:45px;
+    border:1px solid #ddd;
+    border-radius:25px;
+    padding:0 50px 0 20px;
+    outline:none;
+    background:#f8f8f8;
+}
+
+.search i{
+    position:absolute;
+    right:18px;
+    top:14px;
+    color:#555;
+}
+
+.icons{
+    margin-left:auto;
+    display:flex;
+    gap:25px;
+}
+
+.icon{
+    position:relative;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.count{
+    position:absolute;
+    right:-10px;
+    top:-9px;
+
+    width:18px;
+    height:18px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#111;
+    color:#fff;
+
+    border-radius:50%;
+    font-size:10px;
+}
+
+/* ================= MAIN ================= */
+
+.container{
+    max-width:1500px;
+    margin:auto;
+    padding:35px 25px 60px;
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    margin-bottom:28px;
+}
+
+.top h1{
+    font-size:34px;
+    margin-bottom:8px;
+}
+
+.top p{
+    color:#777;
+    font-size:14px;
+}
+
+.sort select{
+    padding:11px 15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    background:#fff;
+    outline:none;
+}
+
+/* ================= PRODUCT GRID ================= */
+
+.products{
+
+    display:grid;
+
+    /* LAPTOP / DESKTOP = 5 PRODUCTS */
+
+    grid-template-columns:
+    repeat(5, minmax(0,1fr));
+
+    gap:22px;
+}
+
+/* ================= CARD ================= */
+
+.card{
+    background:#fff;
+    border:1px solid #e5e5e5;
+    border-radius:18px;
+    overflow:hidden;
+
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+}
+
+/* ================= IMAGE ================= */
+
+.image{
+    height:240px;
+    background:#f3f3f3;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    position:relative;
+    overflow:hidden;
+}
+
+.image img{
+
+    width:100%;
+    height:100%;
+
+    /* IMAGE FULL FIT */
+
+    object-fit:contain;
+
+    padding:18px;
+
+    transition:.4s;
+}
+
+.card:hover .image img{
+    transform:scale(1.05);
+}
+
+/* ================= DISCOUNT ================= */
+
+.discount{
+    position:absolute;
+    top:13px;
+    left:13px;
+
+    background:#111;
+    color:white;
+
+    padding:6px 9px;
+    border-radius:6px;
+
+    font-size:11px;
+    font-weight:bold;
+
+    z-index:5;
+}
+
+/* ================= WISHLIST ================= */
+
+.wishlist{
+    position:absolute;
+    right:12px;
+    top:12px;
+
+    width:38px;
+    height:38px;
+
+    border:none;
+    border-radius:50%;
+
+    background:#fff;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.12);
+
+    cursor:pointer;
+
+    z-index:5;
+
+    font-size:17px;
+}
+
+.wishlist.active{
+    background:#111;
+    color:#fff;
+}
+
+/* ================= INFO ================= */
+
+.info{
+    padding:17px;
+}
+
+.category{
+    color:#888;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+
+    margin-bottom:7px;
+}
+
+.name{
+    font-size:16px;
+    line-height:1.35;
+
+    min-height:44px;
+
+    margin-bottom:9px;
+}
+
+/* ================= RATING ================= */
+
+.rating{
+    display:flex;
+    align-items:center;
+    gap:7px;
+
+    margin-bottom:12px;
+}
+
+.stars{
+    font-size:12px;
+    letter-spacing:1px;
+}
+
+.rating-box{
+    background:#eee;
+    padding:4px 7px;
+    border-radius:5px;
+
+    font-size:11px;
+    font-weight:bold;
+}
+
+.reviews{
+    color:#888;
+    font-size:11px;
+}
+
+/* ================= PRICE ================= */
+
+.price-row{
+    display:flex;
+    align-items:center;
+    gap:9px;
+
+    margin-bottom:15px;
+}
+
+.price{
+    font-size:20px;
+    font-weight:800;
+}
+
+.old{
+    color:#999;
+    text-decoration:line-through;
+    font-size:13px;
+}
+
+/* ================= CART ================= */
+
+.cart{
+    width:100%;
+    height:42px;
+
+    border:none;
+    border-radius:9px;
+
+    background:#111;
+    color:#fff;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    transition:.25s;
+}
+
+.cart:hover{
+    background:#333;
+}
+
+.cart.added{
+    background:#555;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:700px){
+
+    .navbar{
+        padding:13px;
+        gap:12px;
+    }
+
+    .logo{
+        font-size:18px;
+    }
+
+    .search{
+        display:none;
+    }
+
+    .icons{
+        gap:16px;
+    }
+
+    .container{
+        padding:22px 10px 40px;
+    }
+
+    .top{
+        align-items:flex-start;
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .top h1{
+        font-size:25px;
+    }
+
+    .top p{
+        font-size:12px;
+    }
+
+    .products{
+
+        /* MOBILE = 3 PRODUCTS */
+
+        grid-template-columns:
+        repeat(3,minmax(0,1fr));
+
+        gap:8px;
+    }
+
+    .card{
+        border-radius:10px;
+    }
+
+    .image{
+        height:135px;
+    }
+
+    .image img{
+        padding:7px;
+    }
+
+    .discount{
+        top:6px;
+        left:6px;
+
+        padding:4px 5px;
+        font-size:8px;
+    }
+
+    .wishlist{
+        top:5px;
+        right:5px;
+
+        width:27px;
+        height:27px;
+
+        font-size:12px;
+    }
+
+    .info{
+        padding:9px;
+    }
+
+    .category{
+        font-size:7px;
+        margin-bottom:4px;
+    }
+
+    .name{
+        font-size:10px;
+        min-height:30px;
+        margin-bottom:5px;
+    }
+
+    .rating{
+        gap:3px;
+        margin-bottom:7px;
+    }
+
+    .stars{
+        font-size:7px;
+        letter-spacing:0;
+    }
+
+    .rating-box{
+        font-size:7px;
+        padding:3px 4px;
+    }
+
+    .reviews{
+        display:none;
+    }
+
+    .price-row{
+        gap:4px;
+        margin-bottom:8px;
+    }
+
+    .price{
+        font-size:13px;
+    }
+
+    .old{
+        font-size:8px;
+    }
+
+    .cart{
+        height:30px;
+        border-radius:6px;
+        font-size:9px;
+    }
+
+    .cart i{
+        font-size:9px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<!-- 
+<header>
+
+<div class="navbar">
+
+    <div class="logo">
+        AADI <span>SHOP</span>
+    </div>
+
+    <div class="search">
+
+        <input
+        type="text"
+        id="search"
+        placeholder="Search laptops...">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+    </div>
+
+    <div class="icons">
+
+        <div class="icon">
+            <i class="fa-regular fa-heart"></i>
+            <span class="count" id="wishCount">0</span>
+        </div>
+
+        <div class="icon">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="count" id="cartCount">0</span>
+        </div>
+
+    </div>
+
+</div>
+
+</header> -->
+
+
+<!-- ================= PRODUCTS ================= -->
+
+<main class="container">
+
+<div class="top">
+
+<div>
+
+<h1>Laptop Collection</h1>
+
+<p>
+Powerful laptops for work, study, coding and gaming.
+</p>
+
+</div>
+
+<div class="sort">
+
+<select id="sort">
+
+<option value="default">
+Featured
+</option>
+
+<option value="low">
+Price: Low to High
+</option>
+
+<option value="high">
+Price: High to Low
+</option>
+
+<option value="rating">
+Top Rated
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<div class="products" id="products">
+
+
+<!-- 1 -->
+
+<div class="card"
+data-name="MacBook Air M3"
+data-price="89999"
+data-rating="4.9">
+
+<div class="image">
+
+<span class="discount">-12%</span>
+
+<button class="wishlist"
+onclick="wishlist(this)">
+
+<i class="fa-regular fa-heart"></i>
+
+</button>
+
+<img
+src="../product/laptop_image/image.png"
+alt="MacBook">
+
+</div>
+
+<div class="info">
+
+<div class="category">
+Premium Laptop
+</div>
+
+<h3 class="name">
+MacBook Air M3 13-inch
+</h3>
+
+<div class="rating">
+
+<span class="stars">
+★★★★★
+</span>
+
+<span class="rating-box">
+4.9
+</span>
+
+<span class="reviews">
+(326)
+</span>
+
+</div>
+
+<div class="price-row">
+
+<span class="price">
+₹89,999
+</span>
+
+<span class="old">
+₹1,02,999
+</span>
+
+</div>
+
+<button class="cart"
+onclick="addCart(this)">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- 2 -->
+
+<div class="card"
+data-name="Dell Inspiron 15"
+data-price="64999"
+data-rating="4.7">
+
+<div class="image">
+
+<span class="discount">-18%</span>
+
+<button class="wishlist"
+onclick="wishlist(this)">
+
+<i class="fa-regular fa-heart"></i>
+
+</button>
+
+<img
+src="../product/laptop_image/image1.png"
+alt="Dell Laptop">
+
+</div>
+
+<div class="info">
+
+<div class="category">
+Business Laptop
+</div>
+
+<h3 class="name">
+Dell Inspiron 15 Laptop
+</h3>
+
+<div class="rating">
+
+<span class="stars">
+★★★★★
+</span>
+
+<span class="rating-box">
+4.7
+</span>
+
+<span class="reviews">
+(218)
+</span>
+
+</div>
+
+<div class="price-row">
+
+<span class="price">
+₹64,999
+</span>
+
+<span class="old">
+₹78,999
+</span>
+
+</div>
+
+<button class="cart"
+onclick="addCart(this)">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- 3 -->
+
+<div class="card"
+data-name="HP Pavilion 15"
+data-price="58999"
+data-rating="4.6">
+
+<div class="image">
+
+<span class="discount">-21%</span>
+
+<button class="wishlist"
+onclick="wishlist(this)">
+
+<i class="fa-regular fa-heart"></i>
+
+</button>
+
+<img
+src="../product/laptop_image/image2.png"
+alt="HP Laptop">
+
+</div>
+
+<div class="info">
+
+<div class="category">
+Student Laptop
+</div>
+
+<h3 class="name">
+HP Pavilion 15 Laptop
+</h3>
+
+<div class="rating">
+
+<span class="stars">
+★★★★★
+</span>
+
+<span class="rating-box">
+4.6
+</span>
+
+<span class="reviews">
+(185)
+</span>
+
+</div>
+
+<div class="price-row">
+
+<span class="price">
+₹58,999
+</span>
+
+<span class="old">
+₹74,999
+</span>
+
+</div>
+
+<button class="cart"
+onclick="addCart(this)">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- 4 -->
+
+<div class="card"
+data-name="Lenovo IdeaPad Slim"
+data-price="52999"
+data-rating="4.5">
+
+<div class="image">
+
+<span class="discount">-24%</span>
+
+<button class="wishlist"
+onclick="wishlist(this)">
+
+<i class="fa-regular fa-heart"></i>
+
+</button>
+
+<img
+src="../product/laptop_image/image3.png"
+alt="Lenovo Laptop">
+
+</div>
+
+<div class="info">
+
+<div class="category">
+Everyday Laptop
+</div>
+
+<h3 class="name">
+Lenovo IdeaPad Slim 5
+</h3>
+
+<div class="rating">
+
+<span class="stars">
+★★★★☆
+</span>
+
+<span class="rating-box">
+4.5
+</span>
+
+<span class="reviews">
+(142)
+</span>
+
+</div>
+
+<div class="price-row">
+
+<span class="price">
+₹52,999
+</span>
+
+<span class="old">
+₹69,999
+</span>
+
+</div>
+
+<button class="cart"
+onclick="addCart(this)">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- 5 -->
+
+<div class="card"
+data-name="ASUS Vivobook"
+data-price="61999"
+data-rating="4.8">
+
+<div class="image">
+
+<span class="discount">-16%</span>
+
+<button class="wishlist"
+onclick="wishlist(this)">
+
+<i class="fa-regular fa-heart"></i>
+
+</button>
+
+<img
+src="../product/laptop_image/image4.png"
+alt="ASUS Laptop">
+
+</div>
+
+<div class="info">
+
+<div class="category">
+Performance Laptop
+</div>
+
+<h3 class="name">
+ASUS Vivobook 15 OLED
+</h3>
+
+<div class="rating">
+
+<span class="stars">
+★★★★★
+</span>
+
+<span class="rating-box">
+4.8
+</span>
+
+<span class="reviews">
+(271)
+</span>
+
+</div>
+
+<div class="price-row">
+
+<span class="price">
+₹61,999
+</span>
+
+<span class="old">
+₹73,999
+</span>
+
+</div>
+
+<button class="cart"
+onclick="addCart(this)">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- 6 -->
+
+<div class="card"
+data-name="Acer Aspire 5"
+data-price="47999"
+data-rating="4.4">
+
+<div class="image">
+
+<span class="discount">-20%</span>
+
+<button class="wishlist"
+onclick="wishlist(this)">
+
+<i class="fa-regular fa-heart"></i>
+
+</button>
+
+<img
+src="../product/laptop_image/image5.png"
+alt="Acer Laptop">
+
+</div>
+
+<div class="info">
+
+<div class="category">
+Budget Laptop
+</div>
+
+<h3 class="name">
+Acer Aspire 5 Laptop
+</h3>
+
+<div class="rating">
+
+<span class="stars">
+★★★★☆
+</span>
+
+<span class="rating-box">
+4.4
+</span>
+
+<span class="reviews">
+(112)
+</span>
+
+</div>
+
+<div class="price-row">
+
+<span class="price">
+₹47,999
+</span>
+
+<span class="old">
+₹59,999
+</span>
+
+</div>
+
+<button class="cart"
+onclick="addCart(this)">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- 7 -->
+
+<div class="card"
+data-name="MSI Gaming Laptop"
+data-price="84999"
+data-rating="4.8">
+
+<div class="image">
+
+<span class="discount">-15%</span>
+
+<button class="wishlist"
+onclick="wishlist(this)">
+
+<i class="fa-regular fa-heart"></i>
+
+</button>
+
+<img
+src="../product/laptop_image/image6.png"
+alt="Gaming Laptop">
+
+</div>
+
+<div class="info">
+
+<div class="category">
+Gaming Laptop
+</div>
+
+<h3 class="name">
+MSI Gaming Laptop RTX Series
+</h3>
+
+<div class="rating">
+
+<span class="stars">
+★★★★★
+</span>
+
+<span class="rating-box">
+4.8
+</span>
+
+<span class="reviews">
+(301)
+</span>
+
+</div>
+
+<div class="price-row">
+
+<span class="price">
+₹84,999
+</span>
+
+<span class="old">
+₹99,999
+</span>
+
+</div>
+
+<button class="cart"
+onclick="addCart(this)">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- 8 -->
+
+<div class="card"
+data-name="Samsung Galaxy Book"
+data-price="71999"
+data-rating="4.6">
+
+<div class="image">
+
+<span class="discount">-17%</span>
+
+<button class="wishlist"
+onclick="wishlist(this)">
+
+<i class="fa-regular fa-heart"></i>
+
+</button>
+
+<img
+src="../product/laptop_image/image7.png"
+alt="Samsung Laptop">
+
+</div>
+
+<div class="info">
+
+<div class="category">
+Ultrabook
+</div>
+
+<h3 class="name">
+Samsung Galaxy Book
+</h3>
+
+<div class="rating">
+
+<span class="stars">
+★★★★★
+</span>
+
+<span class="rating-box">
+4.6
+</span>
+
+<span class="reviews">
+(167)
+</span>
+
+</div>
+
+<div class="price-row">
+
+<span class="price">
+₹71,999
+</span>
+
+<span class="old">
+₹86,999
+</span>
+
+</div>
+
+<button class="cart"
+onclick="addCart(this)">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- 9 -->
+
+<div class="card"
+data-name="Acer Nitro Gaming"
+data-price="72999"
+data-rating="4.7">
+
+<div class="image">
+
+<span class="discount">-19%</span>
+
+<button class="wishlist"
+onclick="wishlist(this)">
+
+<i class="fa-regular fa-heart"></i>
+
+</button>
+
+<img
+src="../product/laptop_image/image8.png"
+alt="Gaming Laptop">
+
+</div>
+
+<div class="info">
+
+<div class="category">
+Gaming Laptop
+</div>
+
+<h3 class="name">
+Acer Nitro Gaming Laptop
+</h3>
+
+<div class="rating">
+
+<span class="stars">
+★★★★★
+</span>
+
+<span class="rating-box">
+4.7
+</span>
+
+<span class="reviews">
+(239)
+</span>
+
+</div>
+
+<div class="price-row">
+
+<span class="price">
+₹72,999
+</span>
+
+<span class="old">
+₹89,999
+</span>
+
+</div>
+
+<button class="cart"
+onclick="addCart(this)">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- 10 -->
+
+<div class="card"
+data-name="MacBook Pro"
+data-price="149999"
+data-rating="5.0">
+
+<div class="image">
+
+<span class="discount">-10%</span>
+
+<button class="wishlist"
+onclick="wishlist(this)">
+
+<i class="fa-regular fa-heart"></i>
+
+</button>
+
+<img
+src="../product/laptop_image/image9.png"
+alt="MacBook Pro">
+
+</div>
+
+<div class="info">
+
+<div class="category">
+Professional Laptop
+</div>
+
+<h3 class="name">
+MacBook Pro M-Series
+</h3>
+
+<div class="rating">
+
+<span class="stars">
+★★★★★
+</span>
+
+<span class="rating-box">
+5.0
+</span>
+
+<span class="reviews">
+(489)
+</span>
+
+</div>
+
+<div class="price-row">
+
+<span class="price">
+₹1,49,999
+</span>
+
+<span class="old">
+₹1,66,999
+</span>
+
+</div>
+
+<button class="cart"
+onclick="addCart(this)">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+</div>
+
+</div>
+
+
+</div>
+
+</main>
+
+
+<script>
+
+/* ================= WISHLIST ================= */
+
+let wishCount = 0;
+
+function wishlist(button){
+
+    button.classList.toggle("active");
+
+    let icon = button.querySelector("i");
+
+    if(button.classList.contains("active")){
+
+        icon.classList.remove("fa-regular");
+        icon.classList.add("fa-solid");
+
+        wishCount++;
+
+    }else{
+
+        icon.classList.remove("fa-solid");
+        icon.classList.add("fa-regular");
+
+        wishCount--;
+
+    }
+
+    document.getElementById("wishCount").innerText =
+        wishCount;
+}
+
+
+/* ================= CART ================= */
+
+let cartCount = 0;
+
+function addCart(button){
+
+    if(button.classList.contains("added")){
+        return;
+    }
+
+    cartCount++;
+
+    document.getElementById("cartCount").innerText =
+        cartCount;
+
+    button.classList.add("added");
+
+    button.innerHTML =
+        '<i class="fa-solid fa-check"></i> Added';
+
+    setTimeout(function(){
+
+        button.classList.remove("added");
+
+        button.innerHTML =
+        '<i class="fa-solid fa-cart-shopping"></i> Add to Cart';
+
+    },1500);
+}
+
+
+/* ================= SEARCH ================= */
+
+document.getElementById("search")
+.addEventListener("input",function(){
+
+    let value =
+        this.value.toLowerCase();
+
+    document.querySelectorAll(".card")
+    .forEach(function(card){
+
+        let name =
+            card.dataset.name.toLowerCase();
+
+        card.style.display =
+            name.includes(value) ? "" : "none";
+
+    });
+
+});
+
+
+/* ================= SORT ================= */
+
+document.getElementById("sort")
+.addEventListener("change",function(){
+
+    let cards =
+        Array.from(
+            document.querySelectorAll(".card")
+        );
+
+    if(this.value === "low"){
+
+        cards.sort((a,b)=>
+            Number(a.dataset.price) -
+            Number(b.dataset.price)
+        );
+
+    }
+
+    if(this.value === "high"){
+
+        cards.sort((a,b)=>
+            Number(b.dataset.price) -
+            Number(a.dataset.price)
+        );
+
+    }
+
+    if(this.value === "rating"){
+
+        cards.sort((a,b)=>
+            Number(b.dataset.rating) -
+            Number(a.dataset.rating)
+        );
+
+    }
+
+    let container =
+        document.getElementById("products");
+
+    cards.forEach(card =>
+        container.appendChild(card)
+    );
+
+});
+
+</script>
+
+</body>
+</html>

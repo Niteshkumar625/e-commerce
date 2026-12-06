@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bluetooth Products | AADI SHOP</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f6f6f6;
+            color:#111;
+        }
+
+        /* ================= HEADER ================= */
+
+        header{
+            width:100%;
+            background:#fff;
+            border-bottom:1px solid #e5e5e5;
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        .navbar{
+            max-width:1500px;
+            margin:auto;
+            padding:17px 25px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:25px;
+        }
+
+        .logo{
+            font-size:25px;
+            font-weight:900;
+            letter-spacing:1px;
+            white-space:nowrap;
+        }
+
+        .logo span{
+            color:#777;
+        }
+
+        .search-box{
+            flex:1;
+            max-width:600px;
+            position:relative;
+        }
+
+        .search-box input{
+            width:100%;
+            height:45px;
+            border:1px solid #ddd;
+            border-radius:25px;
+            padding:0 50px 0 20px;
+            outline:none;
+            font-size:14px;
+            background:#f8f8f8;
+        }
+
+        .search-box i{
+            position:absolute;
+            right:18px;
+            top:14px;
+            color:#555;
+        }
+
+        .nav-icons{
+            display:flex;
+            align-items:center;
+            gap:22px;
+        }
+
+        .nav-icon{
+            position:relative;
+            font-size:20px;
+            cursor:pointer;
+        }
+
+        .counter{
+            position:absolute;
+            top:-9px;
+            right:-11px;
+            width:18px;
+            height:18px;
+            background:#111;
+            color:white;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:10px;
+            font-weight:bold;
+        }
+
+        /* ================= PAGE TOP ================= */
+
+        .page{
+            max-width:1500px;
+            margin:auto;
+            padding:35px 25px 60px;
+        }
+
+        .page-heading{
+            display:flex;
+            align-items:end;
+            justify-content:space-between;
+            margin-bottom:28px;
+        }
+
+        .heading-left h1{
+            font-size:34px;
+            margin-bottom:8px;
+        }
+
+        .heading-left p{
+            color:#777;
+            font-size:14px;
+        }
+
+        .sort-box select{
+            padding:11px 15px;
+            border:1px solid #ddd;
+            background:white;
+            border-radius:8px;
+            outline:none;
+        }
+
+        /* ================= PRODUCT GRID ================= */
+
+        .product-grid{
+            display:grid;
+
+            /* Desktop = 5 products */
+            grid-template-columns:repeat(5, minmax(0, 1fr));
+
+            gap:22px;
+        }
+
+        /* ================= PRODUCT CARD ================= */
+
+        .product-card{
+            background:#fff;
+            border:1px solid #e7e7e7;
+            border-radius:18px;
+            overflow:hidden;
+            position:relative;
+            transition:.3s ease;
+        }
+
+        .product-card:hover{
+            transform:translateY(-7px);
+            box-shadow:0 18px 40px rgba(0,0,0,.10);
+        }
+
+        /* ================= IMAGE ================= */
+
+        .product-image{
+            height:250px;
+            background:#f5f5f5;
+            position:relative;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+        }
+
+        .product-image img{
+            width:100%;
+            height:100%;
+
+            /* IMPORTANT:
+               Image crop nahi hogi */
+            object-fit:contain;
+
+            padding:15px;
+
+            transition:.4s ease;
+        }
+
+        .product-card:hover .product-image img{
+            transform:scale(1.06);
+        }
+
+        /* ================= DISCOUNT ================= */
+
+        .discount{
+            position:absolute;
+            top:13px;
+            left:13px;
+            background:#111;
+            color:white;
+            padding:6px 9px;
+            border-radius:6px;
+            font-size:11px;
+            font-weight:bold;
+            z-index:2;
+        }
+
+        /* ================= WISHLIST ================= */
+
+        .wishlist{
+            position:absolute;
+            top:12px;
+            right:12px;
+            width:37px;
+            height:37px;
+            border-radius:50%;
+            border:none;
+            background:#fff;
+            box-shadow:0 4px 15px rgba(0,0,0,.12);
+            cursor:pointer;
+            z-index:3;
+            font-size:17px;
+            transition:.2s;
+        }
+
+        .wishlist:hover{
+            transform:scale(1.08);
+        }
+
+        .wishlist.active{
+            background:#111;
+            color:#fff;
+        }
+
+        /* ================= PRODUCT INFO ================= */
+
+        .product-info{
+            padding:17px;
+        }
+
+        .category{
+            color:#888;
+            font-size:11px;
+            text-transform:uppercase;
+            letter-spacing:1px;
+            margin-bottom:7px;
+        }
+
+        .product-name{
+            font-size:16px;
+            line-height:1.35;
+            margin-bottom:9px;
+            min-height:43px;
+        }
+
+        /* ================= RATING ================= */
+
+        .rating{
+            display:flex;
+            align-items:center;
+            gap:7px;
+            margin-bottom:12px;
+        }
+
+        .stars{
+            color:#111;
+            font-size:12px;
+            letter-spacing:1px;
+        }
+
+        .rating-number{
+            background:#f0f0f0;
+            padding:4px 7px;
+            border-radius:5px;
+            font-size:11px;
+            font-weight:bold;
+        }
+
+        .reviews{
+            color:#888;
+            font-size:11px;
+        }
+
+        /* ================= PRICE ================= */
+
+        .price-row{
+            display:flex;
+            align-items:center;
+            gap:9px;
+            margin-bottom:15px;
+        }
+
+        .price{
+            font-size:20px;
+            font-weight:800;
+        }
+
+        .old-price{
+            color:#999;
+            text-decoration:line-through;
+            font-size:13px;
+        }
+
+        /* ================= CART BUTTON ================= */
+
+        .cart-btn{
+            width:100%;
+            height:42px;
+            border:none;
+            border-radius:9px;
+            background:#111;
+            color:#fff;
+            cursor:pointer;
+            font-weight:bold;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:8px;
+            transition:.25s;
+        }
+
+        .cart-btn:hover{
+            background:#333;
+        }
+
+        .cart-btn.added{
+            background:#444;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        /*
+            Mobile:
+            exactly 3 products per row
+        */
+
+        @media(max-width:700px){
+
+            .navbar{
+                padding:13px 12px;
+                gap:12px;
+            }
+
+            .logo{
+                font-size:19px;
+            }
+
+            .search-box{
+                display:none;
+            }
+
+            .nav-icons{
+                gap:15px;
+            }
+
+            .page{
+                padding:22px 10px 45px;
+            }
+
+            .page-heading{
+                align-items:flex-start;
+                flex-direction:column;
+                gap:15px;
+                margin-bottom:20px;
+            }
+
+            .heading-left h1{
+                font-size:25px;
+            }
+
+            .heading-left p{
+                font-size:12px;
+            }
+
+            .sort-box select{
+                width:150px;
+                padding:9px;
+                font-size:12px;
+            }
+
+            .product-grid{
+                /*
+                    Mobile = 3 columns
+                */
+                grid-template-columns:repeat(3, minmax(0,1fr));
+                gap:8px;
+            }
+
+            .product-card{
+                border-radius:10px;
+            }
+
+            .product-image{
+                height:135px;
+            }
+
+            .product-image img{
+                padding:7px;
+            }
+
+            .discount{
+                top:6px;
+                left:6px;
+                padding:4px 5px;
+                font-size:8px;
+            }
+
+            .wishlist{
+                top:5px;
+                right:5px;
+                width:27px;
+                height:27px;
+                font-size:12px;
+            }
+
+            .product-info{
+                padding:9px;
+            }
+
+            .category{
+                font-size:7px;
+                margin-bottom:4px;
+            }
+
+            .product-name{
+                font-size:11px;
+                min-height:30px;
+                margin-bottom:5px;
+            }
+
+            .rating{
+                gap:3px;
+                margin-bottom:7px;
+            }
+
+            .stars{
+                font-size:7px;
+                letter-spacing:0;
+            }
+
+            .rating-number{
+                font-size:7px;
+                padding:3px 4px;
+            }
+
+            .reviews{
+                display:none;
+            }
+
+            .price-row{
+                gap:4px;
+                margin-bottom:8px;
+                flex-wrap:wrap;
+            }
+
+            .price{
+                font-size:13px;
+            }
+
+            .old-price{
+                font-size:8px;
+            }
+
+            .cart-btn{
+                height:30px;
+                border-radius:6px;
+                font-size:9px;
+                gap:4px;
+            }
+
+            .cart-btn i{
+                font-size:9px;
+            }
+        }
+
+        /* Very small phones */
+
+        @media(max-width:380px){
+
+            .product-grid{
+                gap:6px;
+            }
+
+            .product-image{
+                height:120px;
+            }
+
+            .product-name{
+                font-size:10px;
+            }
+
+            .price{
+                font-size:12px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<!-- <header>
+
+    <div class="navbar">
+
+        <div class="logo">
+            AADI <span>SHOP</span>
+        </div>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search Bluetooth products..."
+            >
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </div>
+
+        <div class="nav-icons">
+
+            <div class="nav-icon">
+                <i class="fa-regular fa-heart"></i>
+                <span class="counter" id="wishCount">0</span>
+            </div>
+
+            <div class="nav-icon">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="counter" id="cartCount">0</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+ -->
+
+<!-- ================= MAIN ================= -->
+
+<main class="page">
+
+    <div class="page-heading">
+
+        <div class="heading-left">
+
+            <h1>Bluetooth Collection</h1>
+
+            <p>
+                Premium wireless audio products for your everyday lifestyle.
+            </p>
+
+        </div>
+
+        <div class="sort-box">
+
+            <select id="sortSelect">
+
+                <option value="default">
+                    Sort: Featured
+                </option>
+
+                <option value="low">
+                    Price: Low to High
+                </option>
+
+                <option value="high">
+                    Price: High to Low
+                </option>
+
+                <option value="rating">
+                    Top Rated
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= PRODUCTS ================= -->
+
+    <div class="product-grid" id="productGrid">
+
+
+        <!-- PRODUCT 1 -->
+
+        <div class="product-card" data-name="Aero Bass Pro Headphones"
+             data-price="2499" data-rating="4.8">
+
+            <div class="product-image">
+
+                <span class="discount">-30%</span>
+
+                <button class="wishlist"
+                        onclick="toggleWishlist(this)">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <img
+                    src="../product/bluetooth_image/image.png"
+                    alt="Bluetooth Headphones"
+                >
+
+            </div>
+
+            <div class="product-info">
+
+                <div class="category">
+                    Bluetooth Headphones
+                </div>
+
+                <h3 class="product-name">
+                    Aero Bass Pro Wireless Headphones
+                </h3>
+
+                <div class="rating">
+
+                    <span class="stars">
+                        ★★★★★
+                    </span>
+
+                    <span class="rating-number">
+                        4.8
+                    </span>
+
+                    <span class="reviews">
+                        (245)
+                    </span>
+
+                </div>
+
+                <div class="price-row">
+
+                    <span class="price">
+                        ₹2,499
+                    </span>
+
+                    <span class="old-price">
+                        ₹3,599
+                    </span>
+
+                </div>
+
+                <button class="cart-btn"
+                        onclick="addToCart(this)">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 2 -->
+
+        <div class="product-card"
+             data-name="AirBeat Pro Earbuds"
+             data-price="1799"
+             data-rating="4.6">
+
+            <div class="product-image">
+
+                <span class="discount">
+                    -25%
+                </span>
+
+                <button class="wishlist"
+                        onclick="toggleWishlist(this)">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+                <img
+                    src="../product/bluetooth_image/image1.png"
+                    alt="Wireless Earbuds"
+                >
+
+            </div>
+
+            <div class="product-info">
+
+                <div class="category">
+                    Wireless Earbuds
+                </div>
+
+                <h3 class="product-name">
+                    AirBeat Pro True Wireless Earbuds
+                </h3>
+
+                <div class="rating">
+
+                    <span class="stars">
+                        ★★★★★
+                    </span>
+
+                    <span class="rating-number">
+                        4.6
+                    </span>
+
+                    <span class="reviews">
+                        (189)
+                    </span>
+
+                </div>
+
+                <div class="price-row">
+
+                    <span class="price">
+                        ₹1,799
+                    </span>
+
+                    <span class="old-price">
+                        ₹2,399
+                    </span>
+
+                </div>
+
+                <button class="cart-btn"
+                        onclick="addToCart(this)">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 3 -->
+
+        <div class="product-card"
+             data-name="SoundMax X1"
+             data-price="3299"
+             data-rating="4.9">
+
+            <div class="product-image">
+
+                <span class="discount">
+                    -20%
+                </span>
+
+                <button class="wishlist"
+                        onclick="toggleWishlist(this)">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+                <img
+                    src="../product/bluetooth_image/image2.png"
+                    alt="Premium Headphones"
+                >
+
+            </div>
+
+            <div class="product-info">
+
+                <div class="category">
+                    Premium Headphones
+                </div>
+
+                <h3 class="product-name">
+                    SoundMax X1 Noise Cancelling Headphones
+                </h3>
+
+                <div class="rating">
+
+                    <span class="stars">
+                        ★★★★★
+                    </span>
+
+                    <span class="rating-number">
+                        4.9
+                    </span>
+
+                    <span class="reviews">
+                        (321)
+                    </span>
+
+                </div>
+
+                <div class="price-row">
+
+                    <span class="price">
+                        ₹3,299
+                    </span>
+
+                    <span class="old-price">
+                        ₹4,099
+                    </span>
+
+                </div>
+
+                <button class="cart-btn"
+                        onclick="addToCart(this)">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 4 -->
+
+        <div class="product-card"
+             data-name="BassPods Lite"
+             data-price="999"
+             data-rating="4.4">
+
+            <div class="product-image">
+
+                <span class="discount">
+                    -35%
+                </span>
+
+                <button class="wishlist"
+                        onclick="toggleWishlist(this)">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+                <img
+                    src="../product/bluetooth_image/image3.png"
+                    alt="Bluetooth Earbuds"
+                >
+
+            </div>
+
+            <div class="product-info">
+
+                <div class="category">
+                    Bluetooth Earbuds
+                </div>
+
+                <h3 class="product-name">
+                    BassPods Lite Bluetooth Earbuds
+                </h3>
+
+                <div class="rating">
+
+                    <span class="stars">
+                        ★★★★☆
+                    </span>
+
+                    <span class="rating-number">
+                        4.4
+                    </span>
+
+                    <span class="reviews">
+                        (156)
+                    </span>
+
+                </div>
+
+                <div class="price-row">
+
+                    <span class="price">
+                        ₹999
+                    </span>
+
+                    <span class="old-price">
+                        ₹1,499
+                    </span>
+
+                </div>
+
+                <button class="cart-btn"
+                        onclick="addToCart(this)">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 5 -->
+
+        <div class="product-card"
+             data-name="BoomBox Mini"
+             data-price="2199"
+             data-rating="4.7">
+
+            <div class="product-image">
+
+                <span class="discount">
+                    -28%
+                </span>
+
+                <button class="wishlist"
+                        onclick="toggleWishlist(this)">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+                <img
+                    src="../product/bluetooth_image/image4.png"
+                    alt="Bluetooth Speaker"
+                >
+
+            </div>
+
+            <div class="product-info">
+
+                <div class="category">
+                    Bluetooth Speaker
+                </div>
+
+                <h3 class="product-name">
+                    BoomBox Mini Portable Bluetooth Speaker
+                </h3>
+
+                <div class="rating">
+
+                    <span class="stars">
+                        ★★★★★
+                    </span>
+
+                    <span class="rating-number">
+                        4.7
+                    </span>
+
+                    <span class="reviews">
+                        (210)
+                    </span>
+
+                </div>
+
+                <div class="price-row">
+
+                    <span class="price">
+                        ₹2,199
+                    </span>
+
+                    <span class="old-price">
+                        ₹3,049
+                    </span>
+
+                </div>
+
+                <button class="cart-btn"
+                        onclick="addToCart(this)">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 6 -->
+
+        <div class="product-card"
+             data-name="Wave Buds"
+             data-price="1499"
+             data-rating="4.5">
+
+            <div class="product-image">
+
+                <span class="discount">
+                    -30%
+                </span>
+
+                <button class="wishlist"
+                        onclick="toggleWishlist(this)">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+                <img
+                    src="../product/bluetooth_image/image5.png"
+                    alt="Bluetooth Buds"
+                >
+
+            </div>
+
+            <div class="product-info">
+
+                <div class="category">
+                    Wireless Buds
+                </div>
+
+                <h3 class="product-name">
+                    Wave Buds Deep Bass Wireless Earphones
+                </h3>
+
+                <div class="rating">
+
+                    <span class="stars">
+                        ★★★★★
+                    </span>
+
+                    <span class="rating-number">
+                        4.5
+                    </span>
+
+                    <span class="reviews">
+                        (98)
+                    </span>
+
+                </div>
+
+                <div class="price-row">
+
+                    <span class="price">
+                        ₹1,499
+                    </span>
+
+                    <span class="old-price">
+                        ₹2,099
+                    </span>
+
+                </div>
+
+                <button class="cart-btn"
+                        onclick="addToCart(this)">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 7 -->
+
+        <div class="product-card"
+             data-name="Elite ANC Headphones"
+             data-price="4499"
+             data-rating="4.9">
+
+            <div class="product-image">
+
+                <span class="discount">
+                    -22%
+                </span>
+
+                <button class="wishlist"
+                        onclick="toggleWishlist(this)">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+                <img
+                    src="../product/bluetooth_image/image9.png"
+                    alt="ANC Headphones"
+                >
+
+            </div>
+
+            <div class="product-info">
+
+                <div class="category">
+                    ANC Headphones
+                </div>
+
+                <h3 class="product-name">
+                    Elite ANC Wireless Premium Headphones
+                </h3>
+
+                <div class="rating">
+
+                    <span class="stars">
+                        ★★★★★
+                    </span>
+
+                    <span class="rating-number">
+                        4.9
+                    </span>
+
+                    <span class="reviews">
+                        (412)
+                    </span>
+
+                </div>
+
+                <div class="price-row">
+
+                    <span class="price">
+                        ₹4,499
+                    </span>
+
+                    <span class="old-price">
+                        ₹5,799
+                    </span>
+
+                </div>
+
+                <button class="cart-btn"
+                        onclick="addToCart(this)">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 8 -->
+
+        <div class="product-card"
+             data-name="Pocket Speaker"
+             data-price="1299"
+             data-rating="4.3">
+
+            <div class="product-image">
+
+                <span class="discount">
+                    -27%
+                </span>
+
+                <button class="wishlist"
+                        onclick="toggleWishlist(this)">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+                <img
+                    src="../product/bluetooth_image/image6.png"
+                    alt="Portable Speaker"
+                >
+
+            </div>
+
+            <div class="product-info">
+
+                <div class="category">
+                    Portable Speaker
+                </div>
+
+                <h3 class="product-name">
+                    Pocket Bluetooth Speaker Mini
+                </h3>
+
+                <div class="rating">
+
+                    <span class="stars">
+                        ★★★★☆
+                    </span>
+
+                    <span class="rating-number">
+                        4.3
+                    </span>
+
+                    <span class="reviews">
+                        (76)
+                    </span>
+
+                </div>
+
+                <div class="price-row">
+
+                    <span class="price">
+                        ₹1,299
+                    </span>
+
+                    <span class="old-price">
+                        ₹1,799
+                    </span>
+
+                </div>
+
+                <button class="cart-btn"
+                        onclick="addToCart(this)">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 9 -->
+
+        <div class="product-card"
+             data-name="Gaming Headset"
+             data-price="2799"
+             data-rating="4.8">
+
+            <div class="product-image">
+
+                <span class="discount">
+                    -24%
+                </span>
+
+                <button class="wishlist"
+                        onclick="toggleWishlist(this)">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+                <img
+                    src="../product/bluetooth_image/image7.png"
+                    alt="Gaming Headset"
+                >
+
+            </div>
+
+            <div class="product-info">
+
+                <div class="category">
+                    Gaming Headset
+                </div>
+
+                <h3 class="product-name">
+                    Pro Gaming Bluetooth Headset
+                </h3>
+
+                <div class="rating">
+
+                    <span class="stars">
+                        ★★★★★
+                    </span>
+
+                    <span class="rating-number">
+                        4.8
+                    </span>
+
+                    <span class="reviews">
+                        (278)
+                    </span>
+
+                </div>
+
+                <div class="price-row">
+
+                    <span class="price">
+                        ₹2,799
+                    </span>
+
+                    <span class="old-price">
+                        ₹3,699
+                    </span>
+
+                </div>
+
+                <button class="cart-btn"
+                        onclick="addToCart(this)">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 10 -->
+
+        <div class="product-card"
+             data-name="Sport Buds"
+             data-price="1199"
+             data-rating="4.4">
+
+            <div class="product-image">
+
+                <span class="discount">
+                    -32%
+                </span>
+
+                <button class="wishlist"
+                        onclick="toggleWishlist(this)">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+                <img
+                    src="../product/bluetooth_image/image8.png"
+                    alt="Sport Bluetooth Earbuds"
+                >
+
+            </div>
+
+            <div class="product-info">
+
+                <div class="category">
+                    Sport Earbuds
+                </div>
+
+                <h3 class="product-name">
+                    SportFit Bluetooth Earbuds
+                </h3>
+
+                <div class="rating">
+
+                    <span class="stars">
+                        ★★★★☆
+                    </span>
+
+                    <span class="rating-number">
+                        4.4
+                    </span>
+
+                    <span class="reviews">
+                        (143)
+                    </span>
+
+                </div>
+
+                <div class="price-row">
+
+                    <span class="price">
+                        ₹1,199
+                    </span>
+
+                    <span class="old-price">
+                        ₹1,749
+                    </span>
+
+                </div>
+
+                <button class="cart-btn"
+                        onclick="addToCart(this)">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+<script>
+
+    /* =====================================================
+       COUNTERS
+    ===================================================== */
+
+    let wishlistCount = 0;
+    let cartCount = 0;
+
+
+    /* =====================================================
+       WISHLIST
+    ===================================================== */
+
+    function toggleWishlist(button){
+
+        button.classList.toggle("active");
+
+        const icon = button.querySelector("i");
+
+        if(button.classList.contains("active")){
+
+            icon.classList.remove("fa-regular");
+            icon.classList.add("fa-solid");
+
+            wishlistCount++;
+
+        }else{
+
+            icon.classList.remove("fa-solid");
+            icon.classList.add("fa-regular");
+
+            wishlistCount--;
+
+        }
+
+        document.getElementById("wishCount").innerText =
+            wishlistCount;
+
+    }
+
+
+    /* =====================================================
+       ADD TO CART
+    ===================================================== */
+
+    function addToCart(button){
+
+        if(button.classList.contains("added")){
+            return;
+        }
+
+        cartCount++;
+
+        document.getElementById("cartCount").innerText =
+            cartCount;
+
+        button.classList.add("added");
+
+        button.innerHTML =
+            '<i class="fa-solid fa-check"></i> Added';
+
+        setTimeout(function(){
+
+            button.classList.remove("added");
+
+            button.innerHTML =
+                '<i class="fa-solid fa-cart-shopping"></i> Add to Cart';
+
+        },1500);
+
+    }
+
+
+    /* =====================================================
+       SEARCH
+    ===================================================== */
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+    searchInput.addEventListener("input", function(){
+
+        const search =
+            this.value.toLowerCase().trim();
+
+        const products =
+            document.querySelectorAll(".product-card");
+
+        products.forEach(function(product){
+
+            const name =
+                product.dataset.name.toLowerCase();
+
+            if(name.includes(search)){
+
+                product.style.display = "";
+
+            }else{
+
+                product.style.display = "none";
+
+            }
+
+        });
+
+    });
+
+
+    /* =====================================================
+       SORT
+    ===================================================== */
+
+    const sortSelect =
+        document.getElementById("sortSelect");
+
+    const productGrid =
+        document.getElementById("productGrid");
+
+
+    sortSelect.addEventListener("change", function(){
+
+        const products =
+            Array.from(
+                document.querySelectorAll(".product-card")
+            );
+
+        const value = this.value;
+
+
+        if(value === "low"){
+
+            products.sort(function(a,b){
+
+                return Number(a.dataset.price) -
+                       Number(b.dataset.price);
+
+            });
+
+        }
+
+
+        if(value === "high"){
+
+            products.sort(function(a,b){
+
+                return Number(b.dataset.price) -
+                       Number(a.dataset.price);
+
+            });
+
+        }
+
+
+        if(value === "rating"){
+
+            products.sort(function(a,b){
+
+                return Number(b.dataset.rating) -
+                       Number(a.dataset.rating);
+
+            });
+
+        }
+
+
+        products.forEach(function(product){
+
+            productGrid.appendChild(product);
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>
