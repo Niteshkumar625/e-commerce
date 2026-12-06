@@ -1,0 +1,643 @@
+/* =====================================================
+   AADI SHOP PREMIUM LOADER
+===================================================== */
+
+
+/* ================= RESET ================= */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+}
+
+
+/* ================= LOADING SCREEN ================= */
+
+#loadingScreen {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #17130a 0%,
+            #080808 42%,
+            #000000 100%
+        );
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 99999;
+
+    overflow: hidden;
+
+}
+
+
+/* ================= CONTENT ================= */
+
+.loader-content {
+
+    width: 100%;
+
+    max-width: 600px;
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    position: relative;
+
+    z-index: 5;
+
+}
+
+
+/* ================= GOLD GLOW ================= */
+
+.gold-glow {
+
+    position: absolute;
+
+    width: 420px;
+    height: 420px;
+
+    left: 50%;
+    top: 38%;
+
+    transform: translate(-50%, -50%);
+
+    background: #d99a00;
+
+    filter: blur(180px);
+
+    opacity: 0.12;
+
+    animation: glowPulse 3s ease-in-out infinite;
+
+}
+
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+
+        opacity: 0.08;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0.9);
+
+    }
+
+    50% {
+
+        opacity: 0.18;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1.1);
+
+    }
+
+}
+
+
+/* ================= CORNERS ================= */
+
+.corner {
+
+    position: absolute;
+
+    width: 190px;
+    height: 190px;
+
+    pointer-events: none;
+
+}
+
+
+.top-left {
+
+    top: -130px;
+    left: -130px;
+
+    border-right: 5px solid #d99a00;
+    border-bottom: 5px solid #d99a00;
+
+    transform: rotate(45deg);
+
+    box-shadow:
+        0 0 15px #d99a00;
+
+}
+
+
+.bottom-right {
+
+    right: -130px;
+    bottom: -130px;
+
+    border-left: 5px solid #d99a00;
+    border-top: 5px solid #d99a00;
+
+    transform: rotate(45deg);
+
+    box-shadow:
+        0 0 15px #d99a00;
+
+}
+
+
+/* ================= LOGO ================= */
+
+.logo-box {
+
+    width: 250px;
+    height: 250px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: -25px;
+
+    position: relative;
+
+}
+
+
+.logo-box::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 230px;
+    height: 230px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,190,40,0.20),
+            transparent 70%
+        );
+
+    filter: blur(20px);
+
+}
+
+
+.logo-box img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    position: relative;
+
+    filter:
+        drop-shadow(
+            0 0 18px
+            rgba(255,190,40,0.45)
+        );
+
+    animation: logoFloat 3s ease-in-out infinite;
+
+}
+
+
+@keyframes logoFloat {
+
+    0%,
+    100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-7px);
+
+    }
+
+}
+
+
+/* ================= AADI ================= */
+
+.loader-content h1 {
+
+    color: #ffffff;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 55px;
+
+    font-weight: 900;
+
+    letter-spacing: 7px;
+
+    line-height: 1;
+
+    text-shadow:
+        0 0 10px
+        rgba(255,255,255,0.15);
+
+}
+
+
+/* ================= SHOP ================= */
+
+.shop-name {
+
+    margin-top: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 14px;
+
+    color: #e5a91b;
+
+    font-size: 24px;
+
+    font-weight: 600;
+
+    letter-spacing: 13px;
+
+}
+
+
+.shop-name span {
+
+    width: 60px;
+
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #e5a91b
+        );
+
+}
+
+
+.shop-name span:last-child {
+
+    background:
+        linear-gradient(
+            90deg,
+            #e5a91b,
+            transparent
+        );
+
+}
+
+
+/* ================= TAGLINE ================= */
+
+.tagline {
+
+    margin-top: 12px;
+
+    color: #d5d5d5;
+
+    font-size: 14px;
+
+    letter-spacing: 6px;
+
+}
+
+
+/* ================= SPINNER ================= */
+
+.spinner {
+
+    width: 65px;
+    height: 65px;
+
+    margin-top: 45px;
+
+    position: relative;
+
+    animation:
+        spinnerRotate 1.2s linear infinite;
+
+}
+
+
+.spinner div {
+
+    position: absolute;
+
+    left: 29px;
+    top: 0;
+
+    width: 7px;
+    height: 19px;
+
+    border-radius: 8px;
+
+    background: #e5a91b;
+
+    transform-origin:
+        3.5px 32px;
+
+    opacity: 0.12;
+
+}
+
+
+/* 12 spinner bars */
+
+.spinner div:nth-child(1) {
+    transform: rotate(0deg);
+    opacity: 1;
+}
+
+.spinner div:nth-child(2) {
+    transform: rotate(30deg);
+    opacity: .9;
+}
+
+.spinner div:nth-child(3) {
+    transform: rotate(60deg);
+    opacity: .8;
+}
+
+.spinner div:nth-child(4) {
+    transform: rotate(90deg);
+    opacity: .7;
+}
+
+.spinner div:nth-child(5) {
+    transform: rotate(120deg);
+    opacity: .6;
+}
+
+.spinner div:nth-child(6) {
+    transform: rotate(150deg);
+    opacity: .5;
+}
+
+.spinner div:nth-child(7) {
+    transform: rotate(180deg);
+    opacity: .4;
+}
+
+.spinner div:nth-child(8) {
+    transform: rotate(210deg);
+    opacity: .3;
+}
+
+.spinner div:nth-child(9) {
+    transform: rotate(240deg);
+    opacity: .25;
+}
+
+.spinner div:nth-child(10) {
+    transform: rotate(270deg);
+    opacity: .2;
+}
+
+.spinner div:nth-child(11) {
+    transform: rotate(300deg);
+    opacity: .15;
+}
+
+.spinner div:nth-child(12) {
+    transform: rotate(330deg);
+    opacity: .1;
+}
+
+
+@keyframes spinnerRotate {
+
+    from {
+
+        transform: rotate(0deg);
+
+    }
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+/* ================= LOADING TEXT ================= */
+
+.loading-text {
+
+    margin-top: 20px;
+
+    color: white;
+
+    font-size: 16px;
+
+    letter-spacing: 5px;
+
+}
+
+
+.dots {
+
+    display: inline-block;
+
+    width: 25px;
+
+    text-align: left;
+
+    animation:
+        dotsAnimation 1.4s infinite;
+
+}
+
+
+@keyframes dotsAnimation {
+
+    0% {
+        opacity: 0.2;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.2;
+    }
+
+}
+
+
+/* ================= PROGRESS ================= */
+
+.progress-box {
+
+    width: 300px;
+
+    height: 9px;
+
+    margin-top: 22px;
+
+    background: #292929;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow:
+        inset 0 0 5px #000;
+
+}
+
+
+#progressBar {
+
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #c98700,
+            #ffd75a,
+            #c98700
+        );
+
+    box-shadow:
+        0 0 15px
+        rgba(255,190,40,0.7);
+
+    transition:
+        width 0.1s linear;
+
+}
+
+
+/* ================= FOOTER ================= */
+
+.loader-footer {
+
+    margin-top: 55px;
+
+    color: #dca31b;
+
+    font-size: 12px;
+
+    letter-spacing: 6px;
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+
+    .logo-box {
+
+        width: 210px;
+        height: 210px;
+
+    }
+
+
+    .loader-content h1 {
+
+        font-size: 42px;
+
+        letter-spacing: 5px;
+
+    }
+
+
+    .shop-name {
+
+        font-size: 20px;
+
+        letter-spacing: 9px;
+
+        gap: 8px;
+
+    }
+
+
+    .shop-name span {
+
+        width: 35px;
+
+    }
+
+
+    .tagline {
+
+        font-size: 11px;
+
+        letter-spacing: 4px;
+
+    }
+
+
+    .progress-box {
+
+        width: 240px;
+
+    }
+
+
+    .loader-footer {
+
+        margin-top: 40px;
+
+    }
+
+}

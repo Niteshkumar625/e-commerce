@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aadi Shop - My Orders</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="my_order.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="Aadi_Shop_Logo.png" alt="Aadi Shop">
+        </div>
+
+
+        <nav class="menu">
+
+            <!-- <a href="Home.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a> -->
+
+            <!-- <a href="#">
+                <i class="fa-solid fa-shirt"></i>
+                <span>Men</span>
+            </a> -->
+
+            <!-- <a href="#">
+                <i class="fa-solid fa-person-dress"></i>
+                <span>Women</span>
+            </a> -->
+
+            <!-- <a href="#">
+                <i class="fa-solid fa-child"></i>
+                <span>Kids</span>
+            </a> -->
+
+            <!-- <a href="#">
+                <i class="fa-solid fa-star"></i>
+                <span>New Arrivals</span>
+            </a> -->
+
+            <!-- <a href="#">
+                <i class="fa-solid fa-tag"></i>
+                <span>Offers</span>
+            </a> -->
+
+            <!-- <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+                <span>Admin Profile</span>
+            </a> -->
+
+        </nav>
+
+
+        <hr>
+
+
+        <nav class="menu">
+
+            <!-- ACTIVE -->
+            <a href="#" class="active">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>My Orders</span>
+            </a>
+
+            <!-- <a href="#">
+                <i class="fa-regular fa-heart"></i>
+                <span>Wishlist</span>
+            </a> -->
+<!-- 
+            <a href="#">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a> -->
+
+        </nav>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    placeholder="Search anything... (products, orders, customers...)">
+
+            </div>
+
+<!-- 
+            <div class="top-icons">
+
+                <div class="login">
+                    <i class="fa-solid fa-user"></i>
+                    Login / Register
+                </div>
+
+                <div>
+                    <i class="fa-regular fa-heart"></i>
+                    Wishlist
+                </div>
+
+                <div class="cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Cart
+                    <b>2</b>
+                </div>
+
+            </div> -->
+
+        </header>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <section class="orders-container">
+
+
+            <!-- HEADER -->
+
+            <div class="page-header">
+
+                <div>
+
+                    <h1>
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        My Orders
+                    </h1>
+
+                    <p>
+                        Track and manage your orders
+                    </p>
+
+                </div>
+
+
+                <div class="order-count">
+
+                    <i class="fa-solid fa-box"></i>
+
+                    <span>3 Orders</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- FILTERS -->
+
+            <div class="filters">
+
+                <button class="filter active">
+                    All Orders
+                </button>
+
+                <button class="filter">
+                    Processing
+                </button>
+
+                <button class="filter">
+                    Shipped
+                </button>
+
+                <button class="filter">
+                    Delivered
+                </button>
+
+                <button class="filter">
+                    Cancelled
+                </button>
+
+            </div>
+
+
+            <!-- ================= ORDER 1 ================= -->
+
+            <div class="order-card">
+
+                <div class="order-top">
+
+                    <div>
+
+                        <h3>
+                            Order #ADI10245
+                        </h3>
+
+                        <p>
+                            Placed on 18 Sep 2026
+                        </p>
+
+                    </div>
+
+
+                    <span class="status delivered">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Delivered
+                    </span>
+
+                </div>
+
+
+                <div class="order-body">
+
+                    <img
+                        src="../image/T_shirt.png"
+                        alt="Men's Premium T-Shirt">
+
+
+                    <div class="product-info">
+
+                        <h2>
+                            Men's Premium T-Shirt
+                        </h2>
+
+                        <p>
+                            Comfortable premium cotton T-shirt
+                        </p>
+
+                        <div class="details">
+
+                            <span>
+                                Size: <b>M</b>
+                            </span>
+
+                            <span>
+                                Color: <b>Black</b>
+                            </span>
+
+                            <span>
+                                Qty: <b>1</b>
+                            </span>
+
+                        </div>
+
+                        <h2 class="price">
+                            ₹799
+                        </h2>
+
+                    </div>
+
+
+                    <div class="order-actions">
+
+                        <button class="primary-btn">
+                            <i class="fa-solid fa-eye"></i>
+                            View Details
+                        </button>
+
+                        <button class="outline-btn">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            Buy Again
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="order-bottom">
+
+                    <span>
+                        <i class="fa-solid fa-truck"></i>
+                        Delivered on
+                        <b>20 Sep 2026</b>
+                    </span>
+
+                    <span class="success">
+                        Payment Completed
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= ORDER 2 ================= -->
+
+            <div class="order-card">
+
+                <div class="order-top">
+
+                    <div>
+
+                        <h3>
+                            Order #ADI10231
+                        </h3>
+
+                        <p>
+                            Placed on 15 Sep 2026
+                        </p>
+
+                    </div>
+
+
+                    <span class="status shipped">
+
+                        <i class="fa-solid fa-truck"></i>
+                        Shipped
+
+                    </span>
+
+                </div>
+
+
+                <div class="order-body">
+
+                    <img
+                        src="../image/jeans.png"
+                        alt="Classic Blue Jeans">
+
+
+                    <div class="product-info">
+
+                        <h2>
+                            Classic Blue Jeans
+                        </h2>
+
+                        <p>
+                            Premium denim jeans with comfortable fit
+                        </p>
+
+                        <div class="details">
+
+                            <span>
+                                Size: <b>32</b>
+                            </span>
+
+                            <span>
+                                Color: <b>Blue</b>
+                            </span>
+
+                            <span>
+                                Qty: <b>1</b>
+                            </span>
+
+                        </div>
+
+                        <h2 class="price">
+                            ₹1,299
+                        </h2>
+
+                    </div>
+
+
+                    <div class="order-actions">
+
+                        <button class="primary-btn">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Track Order
+                        </button>
+
+                        <button class="outline-btn">
+                            <i class="fa-solid fa-eye"></i>
+                            View Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="order-bottom">
+
+                    <span>
+                        <i class="fa-solid fa-calendar"></i>
+                        Expected delivery
+                        <b>22 Sep 2026</b>
+                    </span>
+
+                    <span class="payment">
+                        Payment Confirmed
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= ORDER 3 ================= -->
+
+            <div class="order-card">
+
+                <div class="order-top">
+
+                    <div>
+
+                        <h3>
+                            Order #ADI10198
+                        </h3>
+
+                        <p>
+                            Placed on 10 Sep 2026
+                        </p>
+
+                    </div>
+
+
+                    <span class="status processing">
+
+                        <i class="fa-solid fa-clock"></i>
+                        Processing
+
+                    </span>
+
+                </div>
+
+
+                <div class="order-body">
+
+                    <img
+                        src="../image/shirt.png"
+                        alt="Premium Casual Shirt">
+
+
+                    <div class="product-info">
+
+                        <h2>
+                            Premium Casual Shirt
+                        </h2>
+
+                        <p>
+                            Stylish cotton casual shirt
+                        </p>
+
+                        <div class="details">
+
+                            <span>
+                                Size: <b>L</b>
+                            </span>
+
+                            <span>
+                                Color: <b>White</b>
+                            </span>
+
+                            <span>
+                                Qty: <b>1</b>
+                            </span>
+
+                        </div>
+
+                        <h2 class="price">
+                            ₹999
+                        </h2>
+
+                    </div>
+
+
+                    <div class="order-actions">
+
+                        <button class="primary-btn">
+                            <i class="fa-solid fa-eye"></i>
+                            View Details
+                        </button>
+
+                        <button class="cancel-btn">
+                            <i class="fa-solid fa-xmark"></i>
+                            Cancel Order
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="order-bottom">
+
+                    <span>
+                        <i class="fa-solid fa-box"></i>
+                        Your order is being prepared
+                    </span>
+
+                    <span class="payment">
+                        Payment Confirmed
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

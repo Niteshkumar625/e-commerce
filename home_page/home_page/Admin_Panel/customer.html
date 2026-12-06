@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AADI SHOP - Customers</title>
+
+    <link rel="stylesheet" href="customer.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <!-- Logo -->
+        <div class="brand">
+
+            <img src="Aadi_Shop_Logo.png" alt="AADI Logo">
+
+            <div class="brand-text">
+                <h2>AADI <span>SHOP</span></h2>
+                <p>Style for Everyone</p>
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+        <nav class="menu">
+
+            <!-- <a href="#">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a> -->
+
+            <!-- <a href="#">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </a> -->
+
+             <!-- <a href="#">
+                <i class="fa-solid fa-box"></i>
+                <span>Products</span>
+            </a> -->
+<!-- 
+            <a href="#">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Orders</span>
+            </a> -->
+
+            <a href="#" class="active">
+                <i class="fa-solid fa-users"></i>
+                <span>Customers</span>
+                <i class="fa-solid fa-chevron-right arrow"></i>
+            </a>
+<!-- 
+            <a href="#">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Analytics</span>
+            </a> -->
+
+            <!-- <a href="#">
+                <i class="fa-solid fa-heart"></i>
+                <span>Wishlist</span>
+            </a> -->
+
+            <!-- <a href="#">
+                <i class="fa-solid fa-grip"></i>
+                <span>Categories</span>
+            </a> -->
+<!-- 
+            <a href="#">
+                <i class="fa-solid fa-ticket"></i>
+                <span>Coupons</span>
+            </a> -->
+<!-- 
+            <a href="#">
+                <i class="fa-solid fa-cube"></i>
+                <span>Inventory</span>
+            </a> -->
+<!-- 
+            <a href="#">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span> -->
+ 
+                <!-- <b class="notification-count">3</b>
+            </a> -->
+<!-- 
+            <a href="#">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>  -->
+
+        </nav>
+
+
+        <!-- Logout -->
+<!-- 
+        <a href="#" class="logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a> -->
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="search-top">
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text"
+                    placeholder="Search customers...">
+            </div>
+
+
+            <div class="admin-area">
+
+                <div class="bell">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>3</span>
+                </div>
+
+                <div class="admin-profile">
+
+                    <div class="admin-avatar">
+                        
+        <img src="../image/admin.png" alt="Admin Profile">
+    
+
+                    </div>
+
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="content">
+
+
+            <!-- PAGE TITLE -->
+
+            <div class="page-title">
+
+                <div>
+
+                    <h1>
+                        <i class="fa-solid fa-users"></i>
+                        Customers
+                    </h1>
+
+                    <p>
+                        Manage your customer data and view customer details
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= STATS ================= -->
+
+            <div class="stats">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon yellow">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <div class="stat-info">
+
+                        <p>Total Customers</p>
+
+                        <h2>1,248</h2>
+
+                        <span class="up">
+                            <i class="fa-solid fa-arrow-up"></i>
+                            12%
+                        </span>
+
+                        <small>vs last month</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div class="stat-info">
+
+                        <p>Active Customers</p>
+
+                        <h2>1,102</h2>
+
+                        <span class="up">
+                            <i class="fa-solid fa-arrow-up"></i>
+                            10%
+                        </span>
+
+                        <small>vs last month</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+
+                    <div class="stat-info">
+
+                        <p>New Customers</p>
+
+                        <h2>146</h2>
+
+                        <span class="up">
+                            <i class="fa-solid fa-arrow-up"></i>
+                            28%
+                        </span>
+
+                        <small>vs last month</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+
+                    <div class="stat-info">
+
+                        <p>Inactive Customers</p>
+
+                        <h2>76</h2>
+
+                        <span class="down">
+                            <i class="fa-solid fa-arrow-up"></i>
+                            8%
+                        </span>
+
+                        <small>vs last month</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= CUSTOMER TABLE ================= -->
+
+            <div class="customer-box">
+
+
+                <!-- TABLE HEADER -->
+
+                <div class="table-tools">
+
+                    <select>
+                        <option>All Customers</option>
+                        <option>Active Customers</option>
+                        <option>Inactive Customers</option>
+                        <option>Pending Customers</option>
+                    </select>
+
+
+                    <div class="table-search">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input type="text"
+                            placeholder="Search by name, email or phone...">
+
+                    </div>
+
+
+                    <button class="add-btn">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Customer
+                    </button>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    <input type="checkbox">
+                                </th>
+
+                                <th>#</th>
+
+                                <th>Customer</th>
+
+                                <th>Email</th>
+
+                                <th>Phone</th>
+
+                                <th>Total Orders</th>
+
+                                <th>Status</th>
+
+                                <th>Joined On</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                            <!-- CUSTOMER 1 -->
+
+                            <tr>
+
+                                <td>
+                                    <input type="checkbox">
+                                </td>
+
+                                <td>1</td>
+
+                                <td>
+
+                                    <div class="customer">
+
+                                        <div class="customer-avatar photo">
+                                            <img src="image/Hoodies.png">
+                                        </div>
+
+                                        <span>Aditya Yadav</span>
+
+                                    </div>
+
+                                </td>
+
+                                <td>rohit@gmail.com</td>
+
+                                <td>+91 98765 43210</td>
+
+                                <td>12</td>
+
+                                <td>
+                                    <span class="status active-status">
+                                        Active
+                                    </span>
+                                </td>
+
+                                <td>12 Jan 2025</td>
+
+                                <td>
+
+                                    <div class="actions">
+
+                                        <button>
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+
+                                        <button>
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+
+                                        <button class="delete">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- CUSTOMER 2 -->
+
+                            <tr>
+
+                                <td>
+                                    <input type="checkbox">
+                                </td>
+
+                                <td>2</td>
+
+                                <td>
+
+                                    <div class="customer">
+
+                                        <div class="customer-avatar photo">
+                                            <img src="image/kids.png">
+                                        </div>
+
+                                        <span>Gautam Yadav</span>
+
+                                    </div>
+
+                                </td>
+
+                                <td>priya@gmail.com</td>
+
+                                <td>+91 87654 32109</td>
+
+                                <td>8</td>
+
+                                <td>
+                                    <span class="status active-status">
+                                        Active
+                                    </span>
+                                </td>
+
+                                <td>18 Jan 2025</td>
+
+                                <td>
+
+                                    <div class="actions">
+
+                                        <button>
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+
+                                        <button>
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+
+                                        <button class="delete">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- CUSTOMER 3 -->
+
+                            <tr>
+
+                                <td>
+                                    <input type="checkbox">
+                                </td>
+
+                                <td>3</td>
+
+                                <td>
+
+                                    <div class="customer">
+
+                                        <div class="customer-avatar photo">
+                                            <img src="image/men.png">
+                                        </div>
+                                        
+
+                                        <span>Amit Yadav</span>
+
+                                    </div>
+
+                                </td>
+
+                                <td>amit@example.com</td>
+
+                                <td>+91 76543 21098</td>
+
+                                <td>15</td>
+
+                                <td>
+                                    <span class="status active-status">
+                                        Active
+                                    </span>
+                                </td>
+
+                                <td>22 Jan 2025</td>
+
+                                <td>
+
+                                    <div class="actions">
+
+                                        <button>
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+
+                                        <button>
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+
+                                        <button class="delete">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- CUSTOMER 4 -->
+
+                            <tr>
+
+                                <td>
+                                    <input type="checkbox">
+                                </td>
+
+                                <td>4</td>
+
+                                <td>
+
+                                    <div class="customer">
+
+                                        <div class="customer-avatar photo">
+                                            <img src="image/T_shirt.png">
+                                        </div>
+
+                                        <span>uday Yadav</span>
+
+                                    </div>
+
+                                </td>
+
+                                <td>neha@gmail.com</td>
+
+                                <td>+91 65432 10987</td>
+
+                                <td>5</td>
+
+                                <td>
+                                    <span class="status active-status">
+                                        Active
+                                    </span>
+                                </td>
+
+                                <td>25 Jan 2025</td>
+
+                                <td>
+
+                                    <div class="actions">
+
+                                        <button>
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+
+                                        <button>
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+
+                                        <button class="delete">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- CUSTOMER 5 -->
+
+                            <tr>
+
+                                <td>
+                                    <input type="checkbox">
+                                </td>
+
+                                <td>5</td>
+
+                                <td>
+
+                                    <div class="customer">
+
+                                         <div class="customer-avatar photo">
+                                            <img src="image/Dresses.png">
+                                        </div>
+
+                                        <span>nobita</span>
+
+                                    </div>
+
+                                </td>
+
+                                <td>sahil@example.com</td>
+
+                                <td>+91 54321 09876</td>
+
+                                <td>3</td>
+
+                                <td>
+                                    <span class="status pending-status">
+                                        Pending
+                                    </span>
+                                </td>
+
+                                <td>28 Jan 2025</td>
+
+                                <td>
+
+                                    <div class="actions">
+
+                                        <button>
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+
+                                        <button>
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+
+                                        <button class="delete">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- CUSTOMER 6 -->
+
+                            <tr>
+
+                                <td>
+                                    <input type="checkbox">
+                                </td>
+
+                                <td>6</td>
+
+                                <td>
+
+                                    <div class="customer">
+ <div class="customer-avatar photo">
+                                            <img src="image/shirt.png">
+                                        </div>
+
+                                        <span>Arjun Yadav</span>
+
+                                    </div>
+
+                                </td>
+
+                                <td>arjun@gmail.com</td>
+
+                                <td>+91 43210 98765</td>
+
+                                <td>10</td>
+
+                                <td>
+                                    <span class="status active-status">
+                                        Active
+                                    </span>
+                                </td>
+
+                                <td>30 Jan 2025</td>
+
+                                <td>
+
+                                    <div class="actions">
+
+                                        <button>
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+
+                                        <button>
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+
+                                        <button class="delete">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- CUSTOMER 7 -->
+
+                            <tr>
+
+                                <td>
+                                    <input type="checkbox">
+                                </td>
+
+                                <td>7</td>
+
+                                <td>
+
+                                    <div class="customer">
+
+                                       <div class="customer-avatar photo">
+                                            <img src="child_image/image18.png">
+                                        </div>
+
+                                        <span>saheb Yadav</span>
+
+                                    </div>
+
+                                </td>
+
+                                <td>pooja@gmail.com</td>
+
+                                <td>+91 32109 87654</td>
+
+                                <td>7</td>
+
+                                <td>
+                                    <span class="status active-status">
+                                        Active
+                                    </span>
+                                </td>
+
+                                <td>2 Feb 2025</td>
+
+                                <td>
+
+                                    <div class="actions">
+
+                                        <button>
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+
+                                        <button>
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+
+                                        <button class="delete">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- CUSTOMER 8 -->
+
+                            <tr>
+
+                                <td>
+                                    <input type="checkbox">
+                                </td>
+
+                                <td>8</td>
+
+                                <td>
+
+                                    <div class="customer">
+ <div class="customer-avatar photo">
+                                            <img src="Men_shuts_image/image175.png">
+                                        </div>
+
+                                        <span>Nehal Yadav</span>
+
+                                    </div>
+
+                                </td>
+
+                                <td>ravi@example.com</td>
+
+                                <td>+91 21098 76543</td>
+
+                                <td>4</td>
+
+                                <td>
+                                    <span class="status inactive-status">
+                                        Inactive
+                                    </span>
+                                </td>
+
+                                <td>5 Feb 2025</td>
+
+                                <td>
+
+                                    <div class="actions">
+
+                                        <button>
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+
+                                        <button>
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+
+                                        <button class="delete">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- FOOTER -->
+
+                <div class="table-footer">
+
+                    <p>
+                        Showing 1 to 8 of 1,248 customers
+                    </p>
+
+                    <div class="pagination">
+
+                        <button>
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+
+                        <button class="current">1</button>
+                        <button>2</button>
+                        <button>3</button>
+                        <button>4</button>
+                        <button>5</button>
+
+                        <span>...</span>
+
+                        <button>157</button>
+
+                        <button>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

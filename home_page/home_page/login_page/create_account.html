@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aadi Shop - Create Account</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="create_accounta.css">
+    <script src="create_account.js"></script>
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="bg-line line1"></div>
+    <div class="bg-line line2"></div>
+    <div class="bg-line line3"></div>
+
+    <div class="glow glow1"></div>
+    <div class="glow glow2"></div>
+
+
+    <!-- Create Account Card -->
+    <div class="account-card">
+
+        <!-- Logo -->
+        <div class="logo-box">
+            <img src="Aadi_Shop_Logo.png" alt="Aadi Shop">
+        </div>
+
+
+        <h1>Create Account</h1>
+
+        <p class="subtitle">
+            Create your Aadi Shop account
+        </p>
+
+
+        <!-- Name -->
+        <div class="input-box">
+
+            <i class="fa-regular fa-user"></i>
+
+            <input type="text"
+                id="name"
+                placeholder="Full Name">
+
+        </div>
+
+
+        <!-- Email -->
+        <div class="input-box">
+
+            <i class="fa-regular fa-envelope"></i>
+
+            <input type="email"
+                id="email"
+                placeholder="Email Address">
+
+        </div>
+
+
+        <!-- Mobile -->
+        <div class="input-box">
+
+            <i class="fa-solid fa-phone"></i>
+
+            <input type="tel"
+                id="mobile"
+                placeholder="Mobile Number"
+                maxlength="10">
+
+        </div>
+
+
+        <!-- Password -->
+        <div class="input-box">
+
+            <i class="fa-solid fa-lock"></i>
+
+            <input type="password"
+                id="password"
+                placeholder="Create Password">
+
+            <i class="fa-regular fa-eye eye"
+                id="showPassword"></i>
+
+        </div>
+
+
+        <!-- Confirm Password -->
+        <div class="input-box">
+
+            <i class="fa-solid fa-lock"></i>
+
+            <input type="password"
+                id="confirmPassword"
+                placeholder="Confirm Password">
+
+        </div>
+
+
+        <!-- Terms -->
+        <div class="terms">
+
+            <input type="checkbox" id="terms">
+
+            <label for="terms">
+                I agree to the
+                <a href="#">Terms & Conditions</a>
+            </label>
+
+        </div>
+
+
+        <!-- Create Button -->
+        <button class="create-btn" onclick="createAccount()">
+
+            Create Account
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+
+        <!-- Login -->
+        <p class="login-text">
+
+            Already have an account?
+
+            <a href="login.html">
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+
+    <script src="create-account.js"></script>
+
+</body>
+</html>

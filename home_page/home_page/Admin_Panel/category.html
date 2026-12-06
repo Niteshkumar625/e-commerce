@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aadi Shop - Categories</title>
+
+    <link rel="stylesheet" href="category.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <!-- Logo -->
+        <div class="logo-box">
+            <img src="Aadi_Shop_Logo.png" alt="Aadi Shop Logo">
+        </div>
+
+        <!-- Menu -->
+
+        <nav class="menu">
+<!-- 
+            <a href="Dashboard.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a> -->
+<!-- 
+            <a href="Products.html" class="nav-item">
+                <i class="fa-solid fa-box"></i>
+                <span>Products</span>
+            </a> -->
+<!-- 
+            <a href="Orders.html" class="nav-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Orders</span>
+
+                <b class="order-count">5</b>
+            </a> -->
+<!-- 
+            <a href="Customers.html" class="nav-item">
+                <i class="fa-solid fa-users"></i>
+                <span>Customers</span>
+            </a> -->
+
+            <!-- ACTIVE CATEGORY -->
+
+            <a href="Categories.html" class="nav-item active">
+                <i class="fa-solid fa-table-cells-large"></i>
+                <span>Categories</span>
+            </a>
+<!-- 
+            <a href="SalesReport.html" class="nav-item">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Sales Report</span>
+            </a> -->
+
+            <!-- <a href="Coupons.html" class="nav-item">
+                <i class="fa-solid fa-tag"></i>
+                <span>Coupons</span>
+            </a> -->
+
+            <!-- <a href="Settings.html" class="nav-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a> -->
+
+            <!-- <a href="AdminProfile.html" class="nav-item">
+                <i class="fa-solid fa-user"></i>
+                <span>Admin Profile</span>
+            </a> -->
+
+        </nav>
+
+
+        <!-- Bottom Advertisement -->
+
+        <div class="growth-card">
+
+            <img src="Aadi_Shop_Logo.png" alt="Aadi">
+
+            <h3>More Sales</h3>
+            <p>More Growth</p>
+
+            <!-- <div class="growth-icon">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+            </div> -->
+
+            <button>
+                Keep Growing
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+
+        <div class="copyright">
+            © 2025 Aadi Shop. All rights reserved.
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text"
+                    placeholder="Search categories, products...">
+
+            </div>
+
+
+            <div class="header-right">
+
+                <div class="notification">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span>3</span>
+
+                </div>
+
+
+                <div class="admin">
+
+                    <div class="admin-avatar">
+                        N
+                    </div>
+
+                    <div class="admin-info">
+                        <strong>Nitesh Kumar</strong>
+                        <small>Admin</small>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="content">
+
+            <!-- PAGE TITLE -->
+
+            <div class="page-heading">
+
+                <div class="heading-left">
+
+                    <div class="heading-icon">
+                        <i class="fa-solid fa-table-cells-large"></i>
+                    </div>
+
+                    <div>
+                        <h1>Categories</h1>
+
+                        <p>
+                            Manage your product categories and organize your store
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <button class="add-category"
+                    onclick="openCategoryForm()">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Category
+
+                </button>
+
+            </div>
+
+
+            <!-- STAT CARDS -->
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon yellow">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Categories</p>
+                        <h2>6</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-box"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Products</p>
+                        <h2>56</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <p>Active Categories</p>
+                        <h2>6</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon pink">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <div>
+                        <p>Top Category</p>
+                        <h2>Men's Wear</h2>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY GRID -->
+
+            <div class="category-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>All Categories</h2>
+                        <p>Manage categories of your store</p>
+                    </div>
+
+                    <div class="category-search">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input type="text"
+                            id="categorySearch"
+                            placeholder="Search category..."
+                            onkeyup="searchCategory()">
+
+                    </div>
+
+                </div>
+
+
+                <div class="category-grid" id="categoryGrid">
+
+
+                    <!-- MEN -->
+
+                    <div class="category-card">
+
+                        <div class="category-image men">
+                            <i class="fa-solid fa-shirt"></i>
+                        </div>
+
+                        <div class="category-info">
+
+                            <h3>Men's Wear</h3>
+
+                            <p>18 Products</p>
+
+                            <div class="category-bottom">
+
+                                <span class="status">
+                                    <i class="fa-solid fa-circle"></i>
+                                    Active
+                                </span>
+
+                                <button class="more-btn">
+                                    <i class="fa-solid fa-ellipsis"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WOMEN -->
+
+                    <div class="category-card">
+
+                        <div class="category-image women">
+                            <i class="fa-solid fa-person-dress"></i>
+                        </div>
+
+                        <div class="category-info">
+
+                            <h3>Women's Wear</h3>
+
+                            <p>12 Products</p>
+
+                            <div class="category-bottom">
+
+                                <span class="status">
+                                    <i class="fa-solid fa-circle"></i>
+                                    Active
+                                </span>
+
+                                <button class="more-btn">
+                                    <i class="fa-solid fa-ellipsis"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- KIDS -->
+
+                    <div class="category-card">
+
+                        <div class="category-image kids">
+                            <i class="fa-solid fa-child"></i>
+                        </div>
+
+                        <div class="category-info">
+
+                            <h3>Kids Wear</h3>
+
+                            <p>8 Products</p>
+
+                            <div class="category-bottom">
+
+                                <span class="status">
+                                    <i class="fa-solid fa-circle"></i>
+                                    Active
+                                </span>
+
+                                <button class="more-btn">
+                                    <i class="fa-solid fa-ellipsis"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FOOTWEAR -->
+
+                    <div class="category-card">
+
+                        <div class="category-image footwear">
+                            <i class="fa-solid fa-shoe-prints"></i>
+                        </div>
+
+                        <div class="category-info">
+
+                            <h3>Footwear</h3>
+
+                            <p>9 Products</p>
+
+                            <div class="category-bottom">
+
+                                <span class="status">
+                                    <i class="fa-solid fa-circle"></i>
+                                    Active
+                                </span>
+
+                                <button class="more-btn">
+                                    <i class="fa-solid fa-ellipsis"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACCESSORIES -->
+
+                    <div class="category-card">
+
+                        <div class="category-image accessories">
+                            <i class="fa-solid fa-glasses"></i>
+                        </div>
+
+                        <div class="category-info">
+
+                            <h3>Accessories</h3>
+
+                            <p>6 Products</p>
+
+                            <div class="category-bottom">
+
+                                <span class="status">
+                                    <i class="fa-solid fa-circle"></i>
+                                    Active
+                                </span>
+
+                                <button class="more-btn">
+                                    <i class="fa-solid fa-ellipsis"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WINTER -->
+
+                    <div class="category-card">
+
+                        <div class="category-image winter">
+                            <i class="fa-solid fa-snowflake"></i>
+                        </div>
+
+                        <div class="category-info">
+
+                            <h3>Winter Wear</h3>
+
+                            <p>3 Products</p>
+
+                            <div class="category-bottom">
+
+                                <span class="status">
+                                    <i class="fa-solid fa-circle"></i>
+                                    Active
+                                </span>
+
+                                <button class="more-btn">
+                                    <i class="fa-solid fa-ellipsis"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENTLY ADDED -->
+
+            <div class="recent-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Recently Added Categories</h2>
+                        <p>Latest categories added to your store</p>
+                    </div>
+
+                    <a href="#">View All →</a>
+
+                </div>
+
+
+                <div class="recent-table">
+
+                    <div class="table-head">
+
+                        <span>Category</span>
+                        <span>Products</span>
+                        <span>Status</span>
+                        <span>Added Date</span>
+                        <span>Action</span>
+
+                    </div>
+
+
+                    <div class="table-row">
+
+                        <div class="category-name">
+                            <div class="small-icon">
+                                <i class="fa-solid fa-shoe-prints"></i>
+                            </div>
+
+                            <span>Footwear</span>
+                        </div>
+
+                        <span>9 Products</span>
+
+                        <span class="active-status">Active</span>
+
+                        <span>15 Sep 2025</span>
+
+                        <button>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-row">
+
+                        <div class="category-name">
+                            <div class="small-icon">
+                                <i class="fa-solid fa-snowflake"></i>
+                            </div>
+
+                            <span>Winter Wear</span>
+                        </div>
+
+                        <span>3 Products</span>
+
+                        <span class="active-status">Active</span>
+
+                        <span>14 Sep 2025</span>
+
+                        <button>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= ADD CATEGORY POPUP ================= -->
+
+    <div class="popup" id="categoryPopup">
+
+        <div class="popup-box">
+
+            <button class="close-btn"
+                onclick="closeCategoryForm()">
+                ×
+            </button>
+
+            <h2>Add New Category</h2>
+
+            <p>Create a new category for your products.</p>
+
+            <input type="text"
+                id="newCategory"
+                placeholder="Category name">
+
+            <button class="save-btn"
+                onclick="saveCategory()">
+
+                <i class="fa-solid fa-plus"></i>
+                Add Category
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function openCategoryForm() {
+            document.getElementById("categoryPopup").style.display = "flex";
+        }
+
+
+        function closeCategoryForm() {
+            document.getElementById("categoryPopup").style.display = "none";
+        }
+
+
+        function saveCategory() {
+
+            let category =
+                document.getElementById("newCategory").value;
+
+            if (category.trim() === "") {
+                alert("Please enter category name");
+                return;
+            }
+
+            alert(category + " category added successfully!");
+
+            document.getElementById("newCategory").value = "";
+
+            closeCategoryForm();
+        }
+
+
+        function searchCategory() {
+
+            let input =
+                document.getElementById("categorySearch")
+                    .value.toLowerCase();
+
+            let cards =
+                document.querySelectorAll(".category-card");
+
+            cards.forEach(function(card) {
+
+                let name =
+                    card.querySelector("h3")
+                        .innerText.toLowerCase();
+
+                if (name.includes(input)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

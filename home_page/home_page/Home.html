@@ -1,0 +1,5309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AADI SHOP</title>
+    <link rel="stylesheet" href="Home.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+          </head>
+          <body>
+   
+
+<!-- =====================================================
+     AADI VOICE ASSISTANT
+===================================================== -->
+
+<div id="aadiAssistant">
+
+    <!-- Floating Button -->
+    <button id="aadiOpenBtn" type="button">
+        <i class="fa-solid fa-microphone"></i>
+    </button>
+
+    <!-- Assistant Box -->
+    <div id="aadiBox">
+
+        <div id="aadiTop">
+            <div>
+                <strong>✨ AADI</strong>
+                <small>Shopping Assistant</small>
+            </div>
+
+            <button id="aadiCloseBtn" type="button">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="aadiContent">
+
+            <div id="aadiCircle">
+                <i class="fa-solid fa-microphone"></i>
+            </div>
+
+            <h3 id="aadiStatus">
+                Hi, I'm AADI 👋
+            </h3>
+
+            <p id="aadiMessage">
+                Tap the microphone and speak.
+            </p>
+
+            <div id="aadiCommand"></div>
+
+        </div>
+
+        <button id="aadiMicBtn" type="button">
+            <i class="fa-solid fa-microphone"></i>
+            Talk to AADI
+        </button>
+
+    </div>
+
+</div>
+
+
+<style>
+
+/* =====================================================
+   AADI ASSISTANT
+===================================================== */
+
+#aadiAssistant {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 999999;
+    font-family: Arial, sans-serif;
+}
+
+/* OPEN BUTTON */
+
+#aadiOpenBtn {
+    width: 62px;
+    height: 62px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #111;
+    color: #f5bd55;
+
+    font-size: 23px;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,.3);
+
+    transition: .3s;
+}
+
+#aadiOpenBtn:hover {
+    transform: scale(1.08);
+    background: #f5bd55;
+    color: #111;
+}
+
+
+/* ASSISTANT BOX */
+
+#aadiBox {
+    position: absolute;
+
+    right: 0;
+    bottom: 75px;
+
+    width: 330px;
+
+    background: #111;
+    color: white;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+
+    display: none;
+}
+
+
+/* SHOW */
+
+#aadiBox.active {
+    display: block;
+}
+
+
+/* TOP */
+
+#aadiTop {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 16px 18px;
+
+    border-bottom: 1px solid #292929;
+}
+
+#aadiTop strong {
+    display: block;
+
+    color: #f5bd55;
+
+    font-size: 17px;
+}
+
+#aadiTop small {
+    display: block;
+
+    color: #aaa;
+
+    font-size: 11px;
+
+    margin-top: 4px;
+}
+
+#aadiCloseBtn {
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+
+/* CONTENT */
+
+#aadiContent {
+    text-align: center;
+
+    padding: 28px 20px;
+}
+
+
+/* CIRCLE */
+
+#aadiCircle {
+    width: 90px;
+    height: 90px;
+
+    margin: auto;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle,
+            #f5bd55,
+            #c89545,
+            #111
+        );
+
+    color: #111;
+
+    font-size: 30px;
+
+    box-shadow:
+        0 0 25px rgba(245,189,85,.35);
+}
+
+
+/* LISTENING */
+
+#aadiCircle.listening {
+    animation: aadiListening 1s infinite;
+}
+
+@keyframes aadiListening {
+
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 15px rgba(245,189,85,.3);
+    }
+
+    50% {
+        transform: scale(1.12);
+        box-shadow: 0 0 45px rgba(245,189,85,.9);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 15px rgba(245,189,85,.3);
+    }
+
+}
+
+
+/* STATUS */
+
+#aadiStatus {
+    margin-top: 20px;
+
+    font-size: 18px;
+}
+
+#aadiMessage {
+    color: #aaa;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    min-height: 20px;
+}
+
+
+/* COMMAND */
+
+#aadiCommand {
+    margin-top: 15px;
+
+    min-height: 20px;
+
+    color: #f5bd55;
+
+    font-size: 12px;
+}
+
+
+/* MIC BUTTON */
+
+#aadiMicBtn {
+    width: calc(100% - 30px);
+
+    margin: 0 15px 15px;
+
+    height: 45px;
+
+    border: none;
+
+    border-radius: 25px;
+
+    background: #f5bd55;
+
+    color: #111;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+#aadiMicBtn:hover {
+    background: #c89545;
+}
+
+#aadiMicBtn.listening {
+    background: white;
+}
+
+
+/* MOBILE */
+
+@media(max-width:500px) {
+
+    #aadiAssistant {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    #aadiBox {
+        width: calc(100vw - 30px);
+    }
+
+    #aadiOpenBtn {
+        width: 56px;
+        height: 56px;
+    }
+
+}
+
+</style>
+
+
+<script>
+
+/* =====================================================
+   AADI VOICE ASSISTANT
+===================================================== */
+
+(function () {
+
+    /* =========================
+       ELEMENTS
+    ========================= */
+
+    const openBtn =
+        document.getElementById("aadiOpenBtn");
+
+    const closeBtn =
+        document.getElementById("aadiCloseBtn");
+
+    const box =
+        document.getElementById("aadiBox");
+
+    const micBtn =
+        document.getElementById("aadiMicBtn");
+
+    const circle =
+        document.getElementById("aadiCircle");
+
+    const status =
+        document.getElementById("aadiStatus");
+
+    const message =
+        document.getElementById("aadiMessage");
+
+    const commandText =
+        document.getElementById("aadiCommand");
+
+
+    /* =========================
+       OPEN
+    ========================= */
+
+    openBtn.addEventListener("click", function () {
+
+        box.classList.add("active");
+
+        status.innerText =
+            "Hi, I'm AADI 👋";
+
+        message.innerText =
+            "Tap the microphone and speak.";
+
+    });
+
+
+    /* =========================
+       CLOSE
+    ========================= */
+
+    closeBtn.addEventListener("click", function () {
+
+        box.classList.remove("active");
+
+        stopListening();
+
+    });
+
+
+    /* =========================
+       SPEECH RECOGNITION
+    ========================= */
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+
+    let recognition = null;
+
+
+    if (SpeechRecognition) {
+
+        recognition =
+            new SpeechRecognition();
+
+        recognition.lang = "en-IN";
+
+        recognition.continuous = false;
+
+        recognition.interimResults = false;
+
+
+        /* =========================
+           START
+        ========================= */
+
+        micBtn.addEventListener("click", function () {
+
+            try {
+
+                recognition.start();
+
+            } catch (error) {
+
+                console.log(
+                    "Recognition already running."
+                );
+
+            }
+
+        });
+
+
+        /* =========================
+           RESULT
+        ========================= */
+
+        recognition.onresult =
+            function (event) {
+
+                const result =
+                    event.results[0][0].transcript;
+
+                const command =
+                    result.toLowerCase().trim();
+
+
+                commandText.innerText =
+                    '"' + result + '"';
+
+
+                circle.classList.remove(
+                    "listening"
+                );
+
+                micBtn.classList.remove(
+                    "listening"
+                );
+
+
+                status.innerText =
+                    "I heard you 🎧";
+
+
+                processCommand(command);
+
+            };
+
+
+        /* =========================
+           START EVENT
+        ========================= */
+
+        recognition.onstart =
+            function () {
+
+                circle.classList.add(
+                    "listening"
+                );
+
+                micBtn.classList.add(
+                    "listening"
+                );
+
+                status.innerText =
+                    "Listening... 🎤";
+
+                message.innerText =
+                    "I'm listening to you.";
+
+                commandText.innerText = "";
+
+            };
+
+
+        /* =========================
+           END EVENT
+        ========================= */
+
+        recognition.onend =
+            function () {
+
+                circle.classList.remove(
+                    "listening"
+                );
+
+                micBtn.classList.remove(
+                    "listening"
+                );
+
+            };
+
+
+        /* =========================
+           ERROR
+        ========================= */
+
+        recognition.onerror =
+            function (event) {
+
+                circle.classList.remove(
+                    "listening"
+                );
+
+                micBtn.classList.remove(
+                    "listening"
+                );
+
+
+                status.innerText =
+                    "Voice Error 😕";
+
+
+                if (
+                    event.error ===
+                    "not-allowed"
+                ) {
+
+                    message.innerText =
+                        "Please allow microphone permission.";
+
+                }
+
+                else if (
+                    event.error ===
+                    "no-speech"
+                ) {
+
+                    message.innerText =
+                        "I didn't hear anything. Try again.";
+
+                }
+
+                else {
+
+                    message.innerText =
+                        "Please try again.";
+
+                }
+
+                console.log(
+                    "AADI Voice Error:",
+                    event.error
+                );
+
+            };
+
+    }
+
+    else {
+
+        micBtn.addEventListener(
+            "click",
+            function () {
+
+                status.innerText =
+                    "Browser not supported";
+
+                message.innerText =
+                    "Please use Google Chrome for voice commands.";
+
+            }
+        );
+
+    }
+
+
+    /* =========================
+       STOP
+    ========================= */
+
+    function stopListening() {
+
+        if (recognition) {
+
+            try {
+
+                recognition.stop();
+
+            } catch (error) {
+
+                console.log(error);
+
+            }
+
+        }
+
+    }
+
+
+    /* =====================================================
+       COMMAND PROCESSOR
+    ===================================================== */
+
+    function processCommand(command) {
+
+
+        /* =========================
+           HELLO
+        ========================= */
+
+        if (
+            command.includes("hello") ||
+            command.includes("hi") ||
+            command.includes("hey") ||
+            command.includes("namaste")
+        ) {
+
+            speak(
+                "Hello! Main AADI hoon. Main aapki shopping mein help kar sakta hoon."
+            );
+
+            return;
+
+        }
+
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        if (
+            command.includes("search") ||
+            command.includes("find") ||
+            command.includes("show") ||
+            command.includes("dikhao") ||
+            command.includes("dikhाओ")
+        ) {
+
+            let searchWord =
+                command
+                    .replace("aadi", "")
+                    .replace("search", "")
+                    .replace("find", "")
+                    .replace("show", "")
+                    .replace("dikhao", "")
+                    .trim();
+
+
+            const searchInput =
+                document.getElementById(
+                    "searchInput"
+                );
+
+
+            if (searchInput) {
+
+                searchInput.value =
+                    searchWord;
+
+
+                /* Existing AADI search function */
+
+                if (
+                    typeof searchProduct ===
+                    "function"
+                ) {
+
+                    searchProduct();
+
+                }
+
+                speak(
+                    searchWord +
+                    " search kar raha hoon."
+                );
+
+            }
+
+            return;
+
+        }
+
+
+        /* =========================
+           HOME
+        ========================= */
+
+        if (
+            command.includes("home")
+        ) {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+
+            speak(
+                "Home section par aa gaye hain."
+            );
+
+            return;
+
+        }
+
+
+        /* =========================
+           CART
+        ========================= */
+
+        if (
+            command.includes("cart")
+        ) {
+
+            speak(
+                "Cart command received."
+            );
+
+            return;
+
+        }
+
+
+        /* =========================
+           WISHLIST
+        ========================= */
+
+        if (
+            command.includes("wishlist")
+        ) {
+
+            speak(
+                "Wishlist command received."
+            );
+
+            return;
+
+        }
+
+
+        /* =========================
+           UNKNOWN
+        ========================= */
+
+        speak(
+            "Sorry, main abhi is command ko nahi samajh paaya."
+        );
+
+    }
+
+
+    /* =====================================================
+       SPEAK
+    ===================================================== */
+
+    function speak(text) {
+
+        status.innerText =
+            "AADI is speaking 🔊";
+
+        message.innerText =
+            text;
+
+
+        if (
+            "speechSynthesis" in window
+        ) {
+
+            window.speechSynthesis.cancel();
+
+
+            const speech =
+                new SpeechSynthesisUtterance(
+                    text
+                );
+
+
+            speech.lang = "en-IN";
+
+            speech.rate = 0.95;
+
+            speech.pitch = 1;
+
+
+            window.speechSynthesis.speak(
+                speech
+            );
+
+        }
+
+    }
+
+})();
+
+</script>
+<!-- =====================================================
+                     SIDEBAR
+====================================================== -->
+
+<aside class="sidebar">
+ 
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-a"></i>
+        </div>
+
+        <div class="logo-text">
+            <h2>AADI</h2>
+            <span>SHOP</span>
+        </div>
+
+    </div>
+
+
+    <nav class="menu">
+
+        <a href="#" class="active">
+            <i class="fa-solid fa-house" style="color: orange;"></i>
+            <span>Home</span>
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-shirt" style="color: orange;"></i>
+            <span>Men</span>
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-person-dress" style="color: orange;"></i>
+            <span>Women</span>
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-child" style="color: orange;"></i>
+            <span>Kids</span>
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-star" style="color: orange;"></i>
+            <span>New Arrivals</span>
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-tag" style="color: orange;" ></i>
+            <span>Offers</span>
+        </a>
+        <a href="Admin_Panel/profile.html">
+            <!-- <i class="fa-solid fa-a"></i> -->
+            <i class="fa-solid fa-user" style="color:orange"></i>
+            <span>Admin Profile</span>
+        </a>
+
+    </nav>
+
+
+    <hr>
+
+
+    <nav class="menu">
+
+        <a href="../home_page/Admin_Panel/my_order.html">
+            <i class="fa-solid fa-bag-shopping" style="color: orange;"></i>
+            <span>My Orders</span>
+        </a>
+
+        <a href="../payment_method/wishlist.html">
+            <i class="fa-regular fa-heart" style="color: orange;"></i>
+            <span>Wishlist</span>
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-gear" style="color: orange;" ></i>
+            <span>Settings</span>
+        </a>
+
+    </nav>
+
+</aside>
+
+
+
+<!-- =====================================================
+                     MAIN
+====================================================== -->
+
+<main class="main">
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+
+    <!-- Search -->
+
+    <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search for clothes, shoes, accessories..."
+        >
+
+        <button onclick="searchProduct()">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+    </div>
+
+
+    <!-- Header Right -->
+
+    <div class="header-right">
+
+         
+<a href="login_page/login.html" class="header-link">
+    <div class="header-item">
+        <i class="fa-regular fa-user"></i>
+        <span>Login / Register</span>
+    </div>
+</a>
+
+        <div class="header-item">
+<a href="../payment_method/wishlist.html">
+            <i class="fa-regular fa-heart"></i>
+</a>
+            <span>Wishlist</span>
+
+        </div>
+
+
+        <div class="header-item cart">
+<a href="../payment_method/payment.html">
+            <i class="fa-solid fa-cart-shopping"></i>
+
+</a>
+            <span>Cart</span>
+
+            <div class="badge">
+                2
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= CONTENT ================= -->
+
+<section class="content">
+
+
+<!-- ================= HERO ================= -->
+
+<div class="hero">
+
+    <div class="hero-content">
+
+        <small>AADI SHOP</small>
+
+        <h1>
+            Style That<br>
+            <span>Defines You</span>
+        </h1>
+
+        <p>
+            Trendy Clothes &nbsp; | &nbsp;
+            Best Quality &nbsp; | &nbsp;
+            Affordable Prices
+        </p>
+
+        <button class="hero-btn">
+            Shop Now →
+        </button>
+
+    </div>
+
+
+    <div class="hero-side">
+
+        <h2>
+            New<br>
+            Arrivals
+        </h2>
+
+        <p>
+            Fresh Styles<br>
+            For You
+        </p>
+
+    </div>
+
+
+    <div class="slider-dots">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= CATEGORY ================= -->
+
+<div class="section-title">
+
+    <h2>Shop by Category</h2>
+
+    <div class="view-all">
+       
+        View All →
+
+     
+    </div>
+
+</div>
+
+
+<div class="categories">
+
+
+    <div class="category">
+<a href="../product/Men_product.html">
+        <img src="image/men.png">
+</a>
+        <p>Men</p>
+
+    </div>
+
+
+    <div class="category">
+<a href="../product/women_product.html">
+        <img src="image/women.png"></a>
+<p>Women</p>
+    </div>
+
+
+    <div class="category">
+<a href="../product/child_product.html">
+        <img src="image/kids.png"> </a>
+
+        <p>Kids</p>
+    </div>
+
+
+    <div class="category">
+<a href="../product/t-shirt_product.html">
+        <img src="image/T_shirt.png">
+</a>
+        <p>T-Shirts</p>
+
+    </div>
+
+
+    <div class="category">
+<a href="../product/Products.html">
+        <img src="image/shirt.png">
+</a>
+        <p>Shirts</p>
+
+    </div>
+
+
+    <div class="category">
+<a href="../product/jeans_product.html">
+        <img src="image/jeans.png">
+</a>
+        <p>Jeans</p>
+
+    </div>
+
+
+    <div class="category">
+<a href="../product/Hoodies_product.html">
+        <img src="image/Hoodies.png">
+</a>
+        <p>Hoodies</p>
+
+    </div>
+
+
+    <div class="category">
+<a href="../product/women_product.html">
+        <img src="image/Dresses.png">
+</a>
+        <p>Dresses</p>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- ================= TRENDING ================= -->
+
+<div class="section-title">
+
+    <h2>Trending Products</h2>
+
+    <div class="view-all">
+        View All →
+    </div>
+
+</div>
+
+
+
+<div class="shop-area">
+
+
+<!-- ================= PRODUCTS ================= -->
+
+<div class="products" id="productContainer">
+ 
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="../product/t-shirt_product.html">
+            <img src="image/T_shirt.png">
+</a>
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Men's Oversized T-Shirt</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 2 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="../product/women_product.html">
+            <img src="image/Dresses.png">
+</a>
+            <div class="discount">-15%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Women's Pink Dress</h3>
+
+        <div class="price">
+            ₹1,699
+            <span class="old-price">₹1,999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.6
+            <span>(98)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 3 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="../product/jeans_product.html">
+            <img src="image/jeans.png">
+</a>
+            <div class="discount">-25%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Men's Blue Jeans</h3>
+
+        <div class="price">
+            ₹1,299
+            <span class="old-price">₹1,749</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(76)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 4 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="../product/Products.html">
+ <img src="image/shirt2.png">
+
+</a>
+           
+            <div class="discount">-18%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Men's Casual Shirt</h3>
+
+        <div class="price">
+            ₹899
+            <span class="old-price">₹1,099</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.3
+            <span>(64)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 5 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="../product/Hoodies_product.html">
+            <img src="image/Hoodies.png">
+</a>
+            <div class="discount">-10%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Kids Hoodie</h3>
+
+        <div class="price">
+            ₹999
+            <span class="old-price">₹1,099</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(48)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 6 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="../product/shoes_products.html">
+            <img src="image/shoes.png">
+</a>
+            <div class="discount">-22%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Sports Shoes</h3>
+
+        <div class="price">
+            ₹1,499
+            <span class="old-price">₹1,899</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(112)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+     <!-- PRODUCT 7 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="../product/watch_product.html">
+            <img src="../product/watch_image/image.png">
+</a>
+            <div class="discount">-10%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Men Watch</h3>
+
+        <div class="price">
+            ₹499
+            <span class="old-price">₹600</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 8 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="../product/mobile_product.html">
+            <img src="../product/mobile_image/image.png">
+</a>
+            <div class="discount">-40%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Mobile</h3>
+
+        <div class="price">
+            ₹23000
+            <span class="old-price">₹23999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+     <!-- PRODUCT 9 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="../product/cap_product.html">
+            <img src="../product/cap_image/image.png">
+</a>
+            <div class="discount">-10%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3> cap </h3>
+
+        <div class="price">
+            ₹249
+            <span class="old-price">₹299</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(140)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 10 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="../product/Bluetooth_product.html">
+            <img src="../product/bluetooth_image/image.png">
+</a>
+            <div class="discount">-30%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3> bluetooth</h3>
+
+        <div class="price">
+            ₹899
+            <span class="old-price">₹1200</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(480)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 11 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="../product/laptop_product.html">
+            <img src="../product/laptop_image/image.png">
+</a>
+            <div class="discount">-10%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>laptop</h3>
+
+        <div class="price">
+            ₹63000
+            <span class="old-price">₹7300</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(1973)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 12 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="../product/saree_product.html">
+            <img src="../product/saree_image/image.png">
+</a>
+            <div class="discount">-30%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>saree</h3>
+
+        <div class="price">
+            ₹1300
+            <span class="old-price">₹1700</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(231)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+</div>
+
+
+
+
+<!-- ================= RIGHT SIDE ================= -->
+
+<div class="right-area">
+
+
+    <!-- OFFER -->
+
+    <div class="offer">
+
+        <div class="offer-content">
+
+            <h2>
+                Up to
+            </h2>
+
+            <h3>
+                50% OFF
+            </h3>
+
+            <p>
+                On Selected Items
+            </p>
+
+            <button>Shop Now →</button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- SERVICES -->
+
+    <div class="services">
+
+
+        <div class="service">
+
+            <i class="fa-solid fa-truck"></i>
+
+            <div>
+                <h4>Free Shipping</h4>
+                <p>On All Orders</p>
+            </div>
+
+        </div>
+
+
+        <div class="service">
+
+            <i class="fa-solid fa-rotate-left"></i>
+
+            <div>
+                <h4>Easy Returns</h4>
+                <p>Within 7 Days</p>
+            </div>
+
+        </div>
+
+
+        <div class="service">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <div>
+                <h4>Secure Payments</h4>
+                <p>100% Safe</p>
+            </div>
+
+        </div>
+
+
+        <div class="service">
+
+            <i class="fa-solid fa-headset"></i>
+
+            <div>
+                <h4>24/7 Support</h4>
+                <p>We're Here to Help</p>
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- BRAND -->
+
+    <div class="brand-card">
+
+        <div class="a-logo">
+            <i class="fa-solid fa-a"></i>
+        </div>
+
+        <h3>
+            AADI <span>SHOP</span>
+        </h3>
+
+        <p>
+            Fashion &nbsp; | &nbsp;
+            Quality &nbsp; | &nbsp;
+            Best Price
+        </p>
+
+    </div>
+
+
+</div>
+
+</div>
+
+
+<div class="products" id="productContainer">
+
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product">
+
+
+        <div class="product-image">
+<a href="../product/glass_product.html">
+    <img src="../product/glass_image/image.png">
+</a>
+            
+
+           
+
+            <div class="discount">-39%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Glass</h3>
+
+        <div class="price">
+            ₹255
+            <span class="old-price">₹415</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(132)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 2 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="../product/cargo_product.html">
+            <img src="../product/cargo_image/image.png">
+</a>
+            <div class="discount">-70%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>cargo pant</h3>
+
+        <div class="price">
+            ₹599
+            <span class="old-price">₹1999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.6
+            <span>(3482)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 3 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/kurta_image/image.png">
+
+            <div class="discount">-80%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>kurta for men</h3>
+
+        <div class="price">
+            ₹399
+            <span class="old-price">₹1,999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(76)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 4 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="#">
+            <img src="../product/kurti_image/image.png">
+</a>
+           
+
+            <div class="discount">-80%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Kurti of women</h3>
+
+        <div class="price">
+            ₹377
+            <span class="old-price">₹1899</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.3
+            <span>(94)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 5 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/lehenga_image/image.png">
+
+            <div class="discount">-74%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>lehenga </h3>
+
+        <div class="price">
+            ₹256
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(48)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 6 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="../product/Home.html">
+            <img src="../product/salwar suit_image/image.png">
+</a>
+            <div class="discount">-82%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>salwar suit</h3>
+
+        <div class="price">
+            ₹328
+            <span class="old-price">₹1799</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(112)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+     <!-- PRODUCT 7 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/dupata_image/image.png">
+
+            <div class="discount">-81%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Dupata women</h3>
+
+        <div class="price">
+            ₹185
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 8 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/top/image.png">
+
+            <div class="discount">-84%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Deklook Casual Puff Sleeves Printed Women Pink Top
+</h3>
+
+        <div class="price">
+            ₹324
+            <span class="old-price">₹1,999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+     <!-- PRODUCT 9 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/skirt_image/image.png">
+
+            <div class="discount">-68%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>JUSTLY Women Solid Regular White Skirt</h3>
+
+        <div class="price">
+            ₹315
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 10 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/belt_image/image.png">
+
+            <div class="discount">-85%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>KAEZRI Men Evening, Party, Formal, Casual Black Genuine Leather Belt</h3>
+
+        <div class="price">
+            ₹294
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 11 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/socks_image/image.png">
+
+            <div class="discount">-70%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>socks Women Striped, Floral Print Ankle Length, Low Cut (Pack of 10)</h3>
+
+        <div class="price">
+            ₹180
+            <span class="old-price">₹599</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 12 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="#">
+            <img src="../product/sandle_image/image.png">
+</a>
+            <div class="discount">-78%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>EASYLINE Women Heels Sandal (Beige , 4) sandle</h3>
+
+        <div class="price">
+            ₹447
+            <span class="old-price">₹1,999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+</div>
+
+<div class="products" id="productContainer">
+
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/slipper_image/image.png">
+
+            <div class="discount">-86%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Migolite Mens Flip Flops with Unique Wood Print Design |& Stylish Men Slippers (Tan , 10)</h3>
+
+        <div class="price">
+            ₹144
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 2 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/hand_bag_image/image.png">
+
+            <div class="discount">-15%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>LADY QUINTON ; DISIGNER BAGS White Women Hand-held Bag - Trending Handbag/Crossbody Sling Bag - Small Size</h3>
+
+        <div class="price">
+            ₹1,699
+            <span class="old-price">₹1,999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.6
+            <span>(98)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 3 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Bag_image/image.png">
+
+            <div class="discount">-25%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>SBCOLLECTION Large 35 L Backpack Backpack/School Bag/College Bag Office Casual Bag Waterproof School Bag (Grey)</h3>
+
+        <div class="price">
+            ₹1,299
+            <span class="old-price">₹1,749</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(76)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 4 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="Products.html">
+            <img src="../product/sunglass_image/image.png">
+</a>
+            <div class="discount">-18%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>HONUFU EYEWEAR UV Protection, Gradient Retro Square Sunglasses (Free Size) (For Men & Women, Black)</h3>
+
+        <div class="price">
+            ₹899
+            <span class="old-price">₹1,099</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.3
+            <span>(64)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 5 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/umberala_image/image.png">
+
+            <div class="discount">-10%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>SmartBuy 2 fold Auto Open Polyester Umbrella (Blue)</h3>
+
+        <div class="price">
+            ₹999
+            <span class="old-price">₹1,099</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(48)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 6 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Raincoat_image/image.png   ">
+
+            <div class="discount">-22%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>H B Trader Solid Men Raincoat</h3>
+
+        <div class="price">
+            ₹1,499
+            <span class="old-price">₹1,899</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(112)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+     <!-- PRODUCT 7 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="#">
+            <img src="../product/Half_pant_image/image.png">
+</a>
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+    
+
+        <h3>INDICLUB Pack of 2 Solid Men Black, Dark Grey Casual Shorts(Half pant)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 8 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/wallet_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>WILD NAPA Men Brown Genuine Leather RFID  Wallet (8 Card Slots)(parsh)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+     <!-- PRODUCT 9 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/earring_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>oxynica JHUMKA EARINGS Brass Jhumki Earring</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 10 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/neckless_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>KONASA Brass, Alloy Brass Gold Jewel Set (Pack of 1) (neckless)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 11 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Hairdip_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>MARSH STORE Butterfly Metal Clutcher Clips Hair Clip (White)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 12 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="Products.html">
+            <img src="../product/plazzo_image/image.png">
+</a>
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Infinizy Pack of 2 Women Regular Fit Green, Beige Lycra Blend Trousers(plazzo)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+</div>
+<div class="products" id="productContainer">
+
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Braslet_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Hkjewels Brass Cubic Zirconia Gold-plated Bracelet</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 2 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/trolly_bag_image/image.png">
+
+            <div class="discount">-15%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>SAFARI Hard Body Set of 3 Luggage 8 Wheels - Eclipse Neo 55/66/75 4W Luxury Beige - Beige (trolly bag)</h3>
+
+        <div class="price">
+            ₹1,699
+            <span class="old-price">₹1,999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.6
+            <span>(98)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 3 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/ring_image/image.png">
+
+            <div class="discount">-25%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>SRgreats Pack of 3 Ganpati Symbol Ring & Om Symbol Men & Women Ring Gold Plated Brass Gold Plated Ring</h3>
+
+        <div class="price">
+            ₹1,299
+            <span class="old-price">₹1,749</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(76)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 4 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="Products.html">
+            <img src="../product/jewellary_box_image/image.png">
+</a>
+            <div class="discount">-18%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>ZEN G Transparent Storage Box with Mini Containers for Craft, Jewelry & Accessories pack of 30 Transparent Plastic box Vanity Box (White)</h3>
+
+        <div class="price">
+            ₹899
+            <span class="old-price">₹1,099</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.3
+            <span>(64)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 5 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Mobile_cover_image/image.png">
+
+            <div class="discount">-10%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>martBuy Back Cover for Apple iPhone 15 (Transparent, Black, Magsafe, Plastic)</h3>
+
+        <div class="price">
+            ₹999
+            <span class="old-price">₹1,099</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(48)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 6 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Headphone_image/image.png">
+
+            <div class="discount">-22%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>TRIGGR Trinity 2 with Dual Pairing, ENC, Fast Charge, 50H Battery, Rubber Finish, v5.3 Bluetooth Headset (Shark Grey, On the Ear)</h3>
+
+        <div class="price">
+            ₹1,499
+            <span class="old-price">₹1,899</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(112)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+     <!-- PRODUCT 7 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/charger_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>MAK 80 W Dash 3 A Wall Charger for Mobile with Detachable Cable (White)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 8 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/power_bank_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>WINgFI 20000 mAh 22.5 W Compact Power Bank (Black, Lithium Polymer, Power Delivery 3.0, Quick Charge 4.0 for Mobile)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+     <!-- PRODUCT 9 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/perfume_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>BEARDO Whisky Smoke EDP Perfume Strong & Long Lasting | Spicy, Woody - Oudh Scent| Gift Eau de Parfum  -  50 ml (For Men)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 10 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/makeup_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>BLUE HEAVEN Bridal Makeup Kit Luxe Edition Makeup Gifting Combo Set for Women - Pack of 15</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 11 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/skincare_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Garnier Men Acno Fight, Salicylic Acid, Repairs Skin & Balances Oils, Anti-Pimple Face Wash (300 g) (skin care)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 12 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+         <a href="#">
+            <img src="../product/USB_image/image.png">
+</a>
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Frontech 4 Port USB Hub Dock, LED Indicators, Plug and Play, 5 Gbps Speed - Each Port NC-0053 USB Hub (Black)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+</div>
+<div class="products" id="productContainer">
+
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Keyboard_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>EVM EnKey 3W042 Wireless Standard Laptop Keyboard Compatible with Desktop, Laptop, Mac, Tablet with 12-inch Tablet & Smartphone Slot (Black, Blue)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 2 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/camera_image/image.png">
+
+            <div class="discount">-15%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>GOXEZ POCKET CAMERA ultra hd 270° rotatable lens – smart mini camera Sports and Action Camera (Multicolor, 20 MP)</h3>
+
+        <div class="price">
+            ₹1,699
+            <span class="old-price">₹1,999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.6
+            <span>(98)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 3 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/laptop_stand_image/image.png">
+
+            <div class="discount">-25%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Portronics My Buddy K9 Lite, Height Adjustable & 360° Rotating Metal Laptop Stand POR-3260 Carbon Steel Rotatable Laptop Stand with Adjustable Height Compatible with Universal Laptops (Black)</h3>
+
+        <div class="price">
+            ₹1,299
+            <span class="old-price">₹1,749</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(76)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 4 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="Products.html">
+            <img src="../product/pendrive_image/image.png">
+</a>
+
+            <div class="discount">-18%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>SanDisk SDDDC3-064G-I46NPD 64 GB OTG Drive Compatible with Desktop Computer, Laptop, Mobile USB 3.2 Plastic Case (Blue, Mobile Pendrive)</h3>
+
+        <div class="price">
+            ₹899
+            <span class="old-price">₹1,099</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.3
+            <span>(64)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 5 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/memory_card_image/image.png">
+
+            <div class="discount">-10%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>REAL TECHNIQUE M64V mM64 64 GB Extreme Pro SDHC Class 10 150 MB/s  Memory Card Compatible with Camera, Computer, Gaming Console, Mobile, Tablet</h3>
+
+        <div class="price">
+            ₹999
+            <span class="old-price">₹1,099</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(48)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 6 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/tie_image/image.png">
+
+            <div class="discount">-22%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>FashMade Solid Tie</h3>
+
+        <div class="price">
+            ₹1,499
+            <span class="old-price">₹1,899</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(112)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+     <!-- PRODUCT 7 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/gloves_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>FSA ENTERPRISE ProRide Half Finger Cycling Gloves Riding Gloves (Black)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 8 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Bottle_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>NEXXA water bottle 1l 1000 ml Plastic Bottle (Pack of 1, Multicolor)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+     <!-- PRODUCT 9 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/flower_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Kiaan Stylish Looking Mix Color Decorative Piece Rose Flower Set Multicolor Wild Flower Artificial Flower  with Pot (7 inch, Pack of 4, Flower with Basket)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 10 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/TV_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>realme TechLife 80 cm (32 inch) QLED HD Ready Smart Google TV (32HDGQRGHMQ)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 11 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/speaker_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>RZG Q-56 Home Theatre DJ High Bass Tower Speaker 120 W Bluetooth Party Speaker (Black, Stereo Channel)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 12 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="Products.html">
+            <img src="../product/Refrigerato_image/image.png">
+</a>
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Godrej 185 L Direct Cool Single Door 5 Star Refrigerator  with Base Drawer2L Jumbo Vegetable Tray Advanced Inverter Technology (Mystic Blue, RD 195EN TDI MY BL)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+</div>
+<div class="products" id="productContainer">
+
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/washing_machine_image/Screenshot 2026-09-26 175935.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Kenstar 6.5 kg 5Star Rated Energy Efficient Motor With 1350RPM, Aero Dry Function , Magic Lint Filter Semi Automatic Top Load Blue, White (KSSA655NNNDB)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 2 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/AC_image/image.png">
+
+            <div class="discount">-15%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Lloyd 2026 Model 1 Ton 3 Star Split Inverter AC (GLS12I3AGGSR, White)</h3>
+
+        <div class="price">
+            ₹1,699
+            <span class="old-price">₹1,999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.6
+            <span>(98)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 3 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/stabilizer_image/image.png">
+
+            <div class="discount">-25%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>BLUESUN BLUE SUN 0.5 KVA 90-300V VOLTAGE STABILIZER FOR REFRIGERATOR, LED SMART TV STABILIZER (White)(Inverter)</h3>
+
+        <div class="price">
+            ₹1,299
+            <span class="old-price">₹1,749</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(76)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 4 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="Products.html">
+            <img src="../product/Fan_image/image.png">
+</a>
+
+            <div class="discount">-18%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Athots Catus Ultra High Speed 24 Inch With CNC Winding with 30 Months Warranty Anti Dust 600 mm Ceiling Fan (Ivory | Pack of 1)</h3>
+
+        <div class="price">
+            ₹899
+            <span class="old-price">₹1,099</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.3
+            <span>(64)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 5 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Toys_image/image.png">
+
+            <div class="discount">-10%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>JYT Interactive Musical Cactus Toy Talking Singing Mimicking -Repeat What You Say (Multicolor)</h3>
+
+        <div class="price">
+            ₹999
+            <span class="old-price">₹1,099</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(48)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 6 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Badminton_image/image.png">
+
+            <div class="discount">-22%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>STARX Kiddo Badminton Racket Kit for Kids with 3 Corks and Cover (Badminton for Kids) Badminton Kit</h3>
+
+        <div class="price">
+            ₹1,499
+            <span class="old-price">₹1,899</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(112)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+     <!-- PRODUCT 7 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Dinning_set_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Perfect Homes Kallos Metal 4 Seater Dining Set (Finish Color -Ivory SIB, Knock Down)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 8 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Wardrobes_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Attache Carbon Steel Collapsible Wardrobe (Finish Color - Grey, DIY(Do-It-Yourself))</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+     <!-- PRODUCT 9 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/coffee_table_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>SS CRAFTMAKERS Right Choice Round Shape Coffee Table Engineered Wood Coffee Table (Finish Color - Golden, Pre-assembled)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 10 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/table_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>MITHILA Foldable Multipurpose Wood Portable Laptop Table (Finish Color - BLACK, Pre Assembled)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 11 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/sofa_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Seventh Heaven 4 Seater Sofa cum Bed 78x44x14 inch Jute Fabric with 4 Cushions 4 Seater Double Foam Pull Out Sofa Cum Bed (Finish Color - Grey Delivery Condition - Pre-assembled)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 12 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="Products.html">
+            <img src="../product/Hammrock_image/image.png">
+</a>
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>TEETLEY Swing Chair for Adult, Children Cotton Hammock Cotton, Bamboo Hammock (Blue, White, DIY(Do-It-Yourself))</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+</div>
+<div class="products" id="productContainer">
+
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Dressing_table_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>RADHACRAFT 55 INCH LED DRESSING MIRROR Engineered Wood Dressing Table (Finish Color - , BROWN /WHITE, DIY(Do-It-Yourself))</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 2 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Recliner_image/image.png">
+
+            <div class="discount">-15%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Seventh Heaven Leatherette Manual Recliner (Finish Color - Beige, DIY(Do-It-Yourself))</h3>
+
+        <div class="price">
+            ₹1,699
+            <span class="old-price">₹1,999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.6
+            <span>(98)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 3 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Office_chair_image/image.png">
+
+            <div class="discount">-25%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>RW REST WELL Star Executive Revolving Office Chair|Computer Desk Chair with Cushioned Seat| Leatherette Office Executive Chair (Tan, Optional Installation Available)</h3>
+
+        <div class="price">
+            ₹1,299
+            <span class="old-price">₹1,749</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(76)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 4 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="Products.html">
+            <img src="../product/Home_temple_image/image.png">
+</a>
+
+            <div class="discount">-18%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Lakshita Art Wooden Wall Mount Pooja Mandir with Carving & 6 Bells Engineered Wood Home Temple (Height: 37.5, DIY(Do-It-Yourself))</h3>
+
+        <div class="price">
+            ₹899
+            <span class="old-price">₹1,099</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.3
+            <span>(64)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 5 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/sofa_bed_image/image.png">
+
+            <div class="discount">-10%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Seventh Heaven 4 Seater Sofa cum Bed 78x44x14 inch Jute Fabric with 4 Cushions 4 Seater Double Foam Pull Out Sofa Cum Bed (Finish Color - Grey Delivery Condition - Pre-assembled)</h3>
+
+        <div class="price">
+            ₹999
+            <span class="old-price">₹1,099</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(48)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 6 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/shoes_racks_image/image.png">
+
+            <div class="discount">-22%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Jaya Store Plastic Shoe Stand (Black, 4 Shelves, DIY(Do-It-Yourself))</h3>
+
+        <div class="price">
+            ₹1,499
+            <span class="old-price">₹1,899</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(112)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+     <!-- PRODUCT 7 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Bed_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Perfect Homes Birmingham Engineered Wood King Bed, 2131 mm x 187 cm (69.91 ft x 6.14 ft) (Finish Color - MELAMINE CP FLOWER WENGE SIB, Delivery Condition - Knock Down)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 8 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Gas_stoves_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>KENT Lyra Gas Stove 4 Burner | Toughened Glass Top 6mm | Dual Drip Trays | Glass Manual Gas Stove (4 Burners)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+     <!-- PRODUCT 9 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Plant_container_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>JOREN Red Round 8 Inch Plastic Pot Plant Container Set (Pack of 6, Plastic)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 10 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/drill_machine_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>RanPra 10MM HAMMER DRILL MACHINE WITH DRILL BIT SET AND HANDTOOL SET Pistol Grip Drill (10 mm Chuck Size)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 11 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/bedsheet_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Leo Creation Cotton Double Flat 144 TC Printed 1 Bedsheet with 2 Pillow Covers (Grey, Beige)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 12 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+          <a href="Products.html">
+            <img src="../product/pressure_coocker_image/image.png">
+</a>
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>BAJAJ New Shakti 2 L, 3 L, 5 L Pressure Cooker (Aluminium)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+</div>
+<div class="products" id="productContainer">
+
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/pillo_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Cervixa Memory Foam Orthopaedic Pillow Pack of 1 Geometric Orthopedic Cervical Memory Foam Pillow (White)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 2 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/wall_clock_image/image.png">
+
+            <div class="discount">-15%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Ghoniya enterprise Analog 25 cm X 25 cm Wall Clock (Brown, With Glass, Standard)</h3>
+
+        <div class="price">
+            ₹1,699
+            <span class="old-price">₹1,999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.6
+            <span>(98)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 3 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/floor_mat_image/image.png">
+
+            <div class="discount">-25%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Weava Home Memory Foam Door & Floor Mat (Mocha Brown, Medium)</h3>
+
+        <div class="price">
+            ₹1,299
+            <span class="old-price">₹1,749</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(76)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 4 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="Products.html">
+            <img src="../product/coocker_sets_image/image.png">
+</a>
+
+            <div class="discount">-18%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>cookpro Premium Combo Kadhai with Lid, Sauce pan, Tadka Pan, Frypan, Tawa, Spatula Set Cookware Set (Ceramic, 11 - Piece)</h3>
+
+        <div class="price">
+            ₹899
+            <span class="old-price">₹1,099</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.3
+            <span>(64)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 5 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/pen_image/image.png">
+
+            <div class="discount">-10%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>FLAIR Glass Gel Pack of 100 Gel Pen (Pack of 100, Ink Color - Blue Black and Red)</h3>
+
+        <div class="price">
+            ₹999
+            <span class="old-price">₹1,099</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(48)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 6 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/calculator_image/image.png">
+
+            <div class="discount">-22%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Villy Orbit OT-512 WTC Electronics Basic  Calculator (12 Digit)</h3>
+
+        <div class="price">
+            ₹1,499
+            <span class="old-price">₹1,899</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(112)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+     <!-- PRODUCT 7 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/phone_holder_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3> SmartBuy Mobile Phone Stand 360° Rotatable Adjustable Foldable Phone and Tablet Holder Mobile Holder</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 8 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Tripod_stand_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>NAFA 3-in-1 Convertible Tripod with Fill Light-Rotating Phone Holder-Bluetooth Remote Tripod, Monopod Kit (Black, Supports Up to 500 g)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+     <!-- PRODUCT 9 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Nose_ring_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>JOSANAIMITATION Brass Nose Ring</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 10 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/mirror_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Mofaro 24*18 Inch LED Wall MirrOR capsule LLP2 Bathroom Mirror (Oval)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 11 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/oil_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Saffola Active | Rice Bran & Soyabean Multi-source Edible Oil | Less oil absorption Blended Oil (4 x 0.85 kg)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 12 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="Products.html">
+            <img src="../product/lipstick_image/image.png">
+</a>
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>WISS BEAUTY Pure Matte Creamy Lipstick | Non Drying Pigmented | Smooth Long Lasting (Russian Red, 3.8 g)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+</div>
+<div class="products" id="productContainer">
+
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/chain_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>RKB SALES 1 gram High Quality Indian Polished “20” Inches Gold Chain for Men and boy Gold-plated Plated Brass Chain</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 2 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Bangles_image/image.png">
+
+            <div class="discount">-15%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>BangleVilla Glass Bangle (Pack of 32)</h3>
+
+        <div class="price">
+            ₹1,699
+            <span class="old-price">₹1,999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.6
+            <span>(98)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 3 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Men_vest_image/image.png">
+
+            <div class="discount">-25%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Dollar Pack of 4 Dollar Lehar Men Combed Cotton Round Neck Vest -Pack of 4- White Men Vest</h3>
+
+        <div class="price">
+            ₹1,299
+            <span class="old-price">₹1,749</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(76)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 4 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Book_image/image copy.png">
+
+            <div class="discount">-18%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Gunaho Ke Devta (Paperback, Hindi, Dharamveer Bharti)(Book)</h3>
+
+        <div class="price">
+            ₹899
+            <span class="old-price">₹1,099</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.3
+            <span>(64)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 5 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Biscuits_image/image.png">
+
+            <div class="discount">-10%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>BAKEMATE Bourbon Chocolate Flavored Cream Filled Biscuits Family Pack (5 X 100G) Cream Sandwich Biscuit (500 g)</h3>
+
+        <div class="price">
+            ₹999
+            <span class="old-price">₹1,099</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(48)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+    <!-- PRODUCT 6 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Namkin_image/image.png">
+
+            <div class="discount">-22%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+
+        <h3>Narula G Navrattan Mixture Mixture (400 g)</h3>
+
+        <div class="price">
+            ₹1,499
+            <span class="old-price">₹1,899</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.4
+            <span>(112)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+     <!-- PRODUCT 7 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Chips_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Uncle Chipps Spicy Treat Chips (80 g)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 8 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/chocolate_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>Cadbury Dairy Milk Maha Pack Chocolate Bar (12 x 46 g)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+     <!-- PRODUCT 9 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Date_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>OPEN SECRET Premium Arabian Dates / Khajur | Natural | Nutritious Dates (2 x 400 g)
+</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+ <!-- PRODUCT 10 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/Honey_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>ANP BEE 100% Pure, Raw Unpasteurized Natural Honey I NMR Tested, Unprocessed, Unfiltered (1 kg)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 11 -->
+
+    <div class="product">
+
+        <div class="product-image">
+
+            <img src="../product/chia_seed_image/image.png">
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>NeutriOne Raw Chia Seeds for Weight Loss with Omega 3 ,Zinc and Fiber,Calcium Rich/Protein Chia Seeds (200 g)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+ <!-- PRODUCT 12 -->
+
+    <div class="product">
+
+        <div class="product-image">
+<a href="Products.html">
+            <img src="../product/soya_been_image/image.png">
+</a>
+
+            <div class="discount">-20%</div>
+
+            <div class="wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+        </div>
+        
+
+        <h3>MOBILE CHAKKI Unpolished Soya Bean (1 kg)</h3>
+
+        <div class="price">
+            ₹799
+            <span class="old-price">₹999</span>
+        </div>
+
+        <div class="rating">
+            ★ 4.5
+            <span>(120)</span>
+        </div>
+
+        <button class="cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+</div>
+
+<!-- ================= WHY AADI ================= -->
+
+<div class="why-aadi">
+
+    <h2>
+        Why Choose Aadi Shop?
+    </h2>
+
+
+    <div class="why-grid">
+
+
+        <div class="why">
+
+            <i class="fa-regular fa-gem"></i>
+
+            <div>
+                <h4>Premium Quality</h4>
+                <p>Top-notch products</p>
+            </div>
+
+        </div>
+
+
+        <div class="why">
+
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+
+            <div>
+                <h4>Best Price</h4>
+                <p>Affordable fashion</p>
+            </div>
+
+        </div>
+
+
+        <div class="why">
+
+            <i class="fa-solid fa-truck"></i>
+
+            <div>
+                <h4>Easy Order</h4>
+                <p>Fast & simple process</p>
+            </div>
+
+        </div>
+
+
+        <div class="why">
+
+            <i class="fa-solid fa-headset"></i>
+
+            <div>
+                <h4>Customer Support</h4>
+                <p>We're always here</p>
+            </div>
+
+        </div>
+
+
+    </div>
+</div>
+  
+    <!-- ================= Cereated by nitesh ================= -->
+     <div class="Cereated">
+ <p class="creator">
+    ✦ Crafted with ❤️ by <span>Nitesh Kumar & kabita</span> ✦
+</p>
+
+</div>
+
+
+
+</section>
+
+</main>
+
+
+
+<!-- =====================================================
+                       JAVASCRIPT
+====================================================== -->
+
+<script>
+
+    /* SEARCH */
+
+    function searchProduct() {
+
+        let input =
+            document.getElementById("searchInput")
+            .value
+            .toLowerCase();
+
+        let products =
+            document.querySelectorAll(".product");
+
+        products.forEach(function(product) {
+
+            let name =
+                product.querySelector("h3")
+                .innerText
+                .toLowerCase();
+
+            if (name.includes(input)) {
+
+                product.style.display = "block";
+
+            } else {
+
+                product.style.display = "none";
+
+            }
+
+        });
+
+    }
+
+
+    /* SEARCH WHILE TYPING */
+
+    document
+        .getElementById("searchInput")
+        .addEventListener("input", searchProduct);
+
+
+
+    /* ADD TO CART */
+
+    let cartButtons =
+        document.querySelectorAll(".cart-btn");
+
+
+    cartButtons.forEach(function(button) {
+
+        button.addEventListener("click", function() {
+
+            button.innerText = "Added ✓";
+
+            button.style.background = "#c89545";
+
+        });
+
+    });
+
+
+
+    /* WISHLIST */
+
+    let wishlistButtons =
+        document.querySelectorAll(".wishlist");
+
+
+    wishlistButtons.forEach(function(button) {
+
+        button.addEventListener("click", function() {
+
+            let icon =
+                button.querySelector("i");
+
+            icon.classList.toggle("fa-regular");
+            icon.classList.toggle("fa-solid");
+
+        });
+
+    });
+
+</script>
+
+
+</body>
+</html>

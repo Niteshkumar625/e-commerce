@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aadi Shop - Login</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <!-- Background Effects -->
+    <div class="bg-line line1"></div>
+    <div class="bg-line line2"></div>
+    <div class="bg-line line3"></div>
+    <div class="glow glow1"></div>
+    <div class="glow glow2"></div>
+
+
+    <!-- Login Card -->
+    <div class="login-card">
+
+        <!-- Logo -->
+        <div class="logo-box">
+    <img src="Aadi_Shop_Logo.png" alt="Aadi Shop Logo">
+</div>
+        <h1>Welcome Back</h1>
+
+        <p class="subtitle">
+            Login to continue shopping with Aadi Shop
+        </p>
+
+
+        <!-- Email -->
+        <div class="input-box">
+            <i class="fa-regular fa-envelope"></i>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email Address"
+            >
+        </div>
+
+
+        <!-- Password -->
+        <div class="input-box">
+
+            <i class="fa-solid fa-lock"></i>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+            >
+
+            <i class="fa-regular fa-eye eye"
+               id="togglePassword"></i>
+
+        </div>
+
+
+        <!-- Remember + Forgot -->
+        <div class="login-options">
+
+            <label>
+                <input type="checkbox">
+                Remember me
+            </label>
+
+            <a href="forward_password.html">Forgot Password?</a>
+
+        </div>
+
+
+        <!-- Login Button -->
+      <a href="Home.html" class="login-link">
+    <button class="login-btn">
+        Login
+        <i class="fa-solid fa-arrow-right"></i>
+    </button>
+</a>
+
+<div class="or">
+    <span>OR LOGIN WITH</span>
+</div>
+
+        <!-- Social Login -->
+        <div class="social-login">
+
+            <button>
+                <i class="fa-brands fa-google"></i>
+                Google
+            </button>
+
+            <button>
+                <i class="fa-brands fa-apple"></i>
+                Apple
+            </button>
+
+        </div>
+
+
+        <!-- Signup -->
+        <p class="signup">
+            Don't have an account?
+            <a href="create_account.html">Create Account</a>
+        </p>
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    <script >
+        // =========================
+// SHOW / HIDE PASSWORD
+// =========================
+
+const password = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+
+
+togglePassword.addEventListener("click", function () {
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+        togglePassword.classList.remove("fa-eye");
+
+        togglePassword.classList.add("fa-eye-slash");
+
+    } else {
+
+        password.type = "password";
+
+        togglePassword.classList.remove("fa-eye-slash");
+
+        togglePassword.classList.add("fa-eye");
+
+    }
+
+});
+
+
+// =========================
+// LOGIN
+// =========================
+
+function loginUser() {
+
+    const email = document.getElementById("email").value.trim();
+
+    const pass = document.getElementById("password").value.trim();
+
+
+    if (email === "") {
+
+        alert("Please enter your email address.");
+
+        return;
+
+    }
+
+
+    if (pass === "") {
+
+        alert("Please enter your password.");
+
+        return;
+
+    }
+
+
+    if (pass.length < 6) {
+
+        alert("Password must be at least 6 characters.");
+
+        return;
+
+    }
+
+
+    alert("Login successful!");
+
+    // Login ke baad:
+    // window.location.href = "Home.html";
+
+}
+    </script>
+
+</body>
+</html>

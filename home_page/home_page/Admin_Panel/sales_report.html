@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aadi Shop - Sales Report</title>
+
+    <link rel="stylesheet" href="sales_report.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <!-- AADI SHOP LOGO -->
+        <div class="brand">
+            <img src="Aadi_Shop_Logo.png"
+                 alt="Aadi Shop Logo">
+        </div>
+
+
+        <!-- MENU -->
+
+        <nav class="menu">
+
+            <!-- <a href="#" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="fa-solid fa-box"></i>
+                <span>Products</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Orders</span>
+                <b class="order-count">5</b>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="fa-solid fa-user"></i>
+                <span>Customers</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="fa-solid fa-table-cells-large"></i>
+                <span>Categories</span>
+            </a> -->
+
+            <!-- ACTIVE -->
+            <a href="#" class="menu-item active">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Sales Report</span>
+            </a>
+<!-- 
+            <a href="#" class="menu-item">
+                <i class="fa-solid fa-tag"></i>
+                <span>Coupons</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="fa-solid fa-user-tie"></i>
+                <span>Admin Profile</span>
+            </a> -->
+
+        </nav>
+
+
+        <!-- SIDEBAR BOTTOM CARD -->
+
+        <div class="growth-card">
+
+            <img src="Aadi_Shop_Logo.png"
+                 alt="Aadi Shop">
+
+            <h3>More Sales</h3>
+            <h3>More Growth 📈</h3>
+
+            <button>Keep Growing →</button>
+
+        </div>
+
+ 
+    </aside>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text"
+                    placeholder="Search orders, products, customers...">
+            </div>
+
+
+            <div class="admin-area">
+
+                <div class="notification">
+                    <i class="fa-regular fa-bell"></i>
+                    <span>3</span>
+                </div>
+
+                <div class="admin-profile">
+
+                    <div class="admin-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <strong>Nitesh Kumar</strong>
+                        <small>Admin</small>
+                    </div>
+
+                </div>
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <section class="content">
+
+
+            <!-- PAGE TITLE -->
+
+            <div class="page-header">
+
+                <div class="title-area">
+
+                    <div class="title-icon">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </div>
+
+                    <div>
+                        <h1>Sales Report</h1>
+                        <p>Track your store performance and sales insights</p>
+                    </div>
+
+                </div>
+
+
+                <div class="report-actions">
+
+                    <button class="date-btn">
+                        <i class="fa-regular fa-calendar"></i>
+                        01 Sep 2025 - 15 Sep 2025
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <button class="download-btn">
+                        <i class="fa-solid fa-download"></i>
+                        Download Report
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= STAT CARDS ================= -->
+
+            <div class="stats">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Sales</p>
+                        <h2>₹ 28,450</h2>
+                        <span class="increase">↑ 18%</span>
+                        <small>vs previous period</small>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Orders</p>
+                        <h2>48</h2>
+                        <span class="increase">↑ 12%</span>
+                        <small>vs previous period</small>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Customers</p>
+                        <h2>32</h2>
+                        <span class="increase">↑ 9%</span>
+                        <small>vs previous period</small>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-box"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Products Sold</p>
+                        <h2>56</h2>
+                        <span class="increase">↑ 15%</span>
+                        <small>vs previous period</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= SALES SECTION ================= -->
+
+            <div class="sales-section">
+
+
+                <!-- SALES OVERVIEW -->
+
+                <div class="sales-overview">
+
+                    <div class="card-title">
+
+                        <h2>
+                            <i class="fa-solid fa-chart-column"></i>
+                            Sales Overview
+                        </h2>
+
+                        <div class="legend">
+                            <span>● This Period</span>
+                            <span>● Last Period</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart">
+
+                        <div class="y-axis">
+                            <span>₹ 6,000</span>
+                            <span>₹ 4,000</span>
+                            <span>₹ 2,000</span>
+                            <span>₹ 0</span>
+                        </div>
+
+
+                        <div class="bars">
+
+                            <div class="bar" style="height:35%"></div>
+                            <div class="bar" style="height:50%"></div>
+                            <div class="bar" style="height:45%"></div>
+                            <div class="bar" style="height:55%"></div>
+                            <div class="bar" style="height:65%"></div>
+                            <div class="bar" style="height:58%"></div>
+                            <div class="bar" style="height:72%"></div>
+                            <div class="bar" style="height:88%"></div>
+                            <div class="bar" style="height:78%"></div>
+                            <div class="bar" style="height:68%"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CATEGORY -->
+
+                <div class="category-card">
+
+                    <h2>Sales by Category</h2>
+
+                    <div class="category-content">
+
+                        <div class="donut">
+                            <div>
+                                <strong>₹ 28,450</strong>
+                                <small>Total Sales</small>
+                            </div>
+                        </div>
+
+
+                        <div class="category-list">
+
+                            <p>🟡 Men's Wear <span>38%</span></p>
+                            <p>🔴 Women's Wear <span>26%</span></p>
+                            <p>🔵 Kids Wear <span>15%</span></p>
+                            <p>🟢 Footwear <span>12%</span></p>
+                            <p>🟣 Accessories <span>7%</span></p>
+                            <p>⚪ Others <span>2%</span></p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TOP SELLING -->
+
+                <div class="top-selling">
+
+                    <div class="top-title">
+                        <h2>Top Selling Products</h2>
+                        <a href="#">View All →</a>
+                    </div>
+
+
+                    <div class="selling-product">
+
+                        <img src="../Admin_Panel/image_file/t_shirt_image/image6.png">
+
+                        <div>
+                            <strong>Oversized T-Shirt</strong>
+                            <small>12 sold</small>
+                        </div>
+
+                        <b>₹ 9,588</b>
+
+                    </div>
+
+
+                    <div class="selling-product">
+
+                        <img src="../image/jeans.png">
+
+                        <div>
+                            <strong>Men's Jeans</strong>
+                            <small>8 sold</small>
+                        </div>
+
+                        <b>₹ 7,992</b>
+
+                    </div>
+
+
+                    <div class="selling-product">
+
+                        <img src="../image/Dresses.png">
+
+                        <div>
+                            <strong>Women's Dress</strong>
+                            <small>6 sold</small>
+                        </div>
+
+                        <b>₹ 5,994</b>
+
+                    </div>
+
+
+                    <div class="selling-product">
+
+                        <img src="../image/Hoodies.png">
+
+                        <div>
+                            <strong>Hoodie</strong>
+                            <small>5 sold</small>
+                        </div>
+
+                        <b>₹ 4,995</b>
+
+                    </div>
+
+
+                    <div class="selling-product">
+
+                        <img src="../image/shoes.png">
+
+                        <div>
+                            <strong>Sports Shoes</strong>
+                            <small>4 sold</small>
+                        </div>
+
+                        <b>₹ 3,996</b>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= RECENT SALES ================= -->
+
+            <div class="recent-sales">
+
+                <div class="recent-title">
+
+                    <h2>
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        Recent Sales
+                    </h2>
+
+                    <a href="#">View All Orders →</a>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Payment Mode</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+                                <td>#AAD1024</td>
+                                <td>Rahul Sharma</td>
+                                <td>Oversized T-Shirt</td>
+                                <td>Men's Wear</td>
+                                <td>₹ 799</td>
+                                <td>UPI</td>
+                                <td><span class="status delivered">Delivered</span></td>
+                                <td>15 Sep 2025</td>
+                            </tr>
+
+
+                            <tr>
+                                <td>#AAD1023</td>
+                                <td>Priya Singh</td>
+                                <td>Women's Dress</td>
+                                <td>Women's Wear</td>
+                                <td>₹ 1,499</td>
+                                <td>COD</td>
+                                <td><span class="status shipped">Shipped</span></td>
+                                <td>15 Sep 2025</td>
+                            </tr>
+
+
+                            <tr>
+                                <td>#AAD1022</td>
+                                <td>Amit Kumar</td>
+                                <td>Jeans (Blue)</td>
+                                <td>Men's Wear</td>
+                                <td>₹ 999</td>
+                                <td>UPI</td>
+                                <td><span class="status processing">Processing</span></td>
+                                <td>14 Sep 2025</td>
+                            </tr>
+
+
+                            <tr>
+                                <td>#AAD1021</td>
+                                <td>Neha Verma</td>
+                                <td>Hoodie (Green)</td>
+                                <td>Winter Wear</td>
+                                <td>₹ 1,299</td>
+                                <td>Online</td>
+                                <td><span class="status shipped">Shipped</span></td>
+                                <td>14 Sep 2025</td>
+                            </tr>
+
+
+                            <tr>
+                                <td>#AAD1020</td>
+                                <td>Saurabh Yadav</td>
+                                <td>Sports Shoes</td>
+                                <td>Footwear</td>
+                                <td>₹ 1,999</td>
+                                <td>UPI</td>
+                                <td><span class="status delivered">Delivered</span></td>
+                                <td>13 Sep 2025</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

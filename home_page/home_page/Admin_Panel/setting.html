@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AADI SHOP - Settings</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="setting.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <!-- Apne logo ka naam yahan lagana -->
+            <img src="Aadi_Shop_Logo.png" alt="AADI SHOP Logo">
+
+            <div>
+                <h2>AADI <span>SHOP</span></h2>
+                <p>Style for Everyone</p>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <!-- <a href="#">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a> -->
+<!-- 
+            <a href="#">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </a> -->
+
+            <!-- <a href="#">
+                <i class="fa-solid fa-box"></i>
+                <span>Products</span>
+            </a> -->
+<!-- 
+            <a href="#">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Orders</span>
+            </a> -->
+<!-- 
+            <a href="#">
+                <i class="fa-solid fa-users"></i>
+                <span>Customers</span>
+            </a> -->
+
+            <!-- <a href="#">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Analytics</span>
+            </a> -->
+
+            <!-- <a href="#">
+                <i class="fa-solid fa-heart"></i>
+                <span>Wishlist</span>
+            </a> -->
+
+            <!-- <a href="#">
+                <i class="fa-solid fa-grip"></i>
+                <span>Categories</span>
+            </a> -->
+
+            <!-- <a href="#">
+                <i class="fa-solid fa-ticket"></i>
+                <span>Coupons</span>
+            </a> -->
+
+            <!-- <a href="#">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Inventory</span>
+            </a> -->
+
+            <a href="#">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span>
+
+                <b class="notification-count">3</b>
+            </a>
+
+            <!-- <a href="#" class="active">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+
+                <i class="fa-solid fa-angle-right arrow"></i>
+            </a> -->
+
+        </nav>
+
+
+        <a href="#" class="logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+
+    </aside>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text"
+                    placeholder="Search anything...">
+
+            </div>
+
+
+            <div class="top-right">
+
+                <div class="notification">
+
+                    <i class="fa-solid fa-bell"></i>
+
+                    <span>3</span>
+
+                </div>
+
+
+                <div class="admin-profile">
+
+                    <div class="admin-avatar">
+                        A
+                    </div>
+
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ================= PAGE TITLE ================= -->
+
+        <section class="page-title">
+
+            <div class="settings-title">
+
+                <i class="fa-solid fa-gear"></i>
+
+                <div>
+                    <h1>Settings</h1>
+                    <p>Manage your shop settings and preferences</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= SETTINGS AREA ================= -->
+
+        <section class="settings-container">
+
+
+            <!-- SETTINGS MENU -->
+
+            <div class="settings-menu">
+
+                <button class="setting-tab active">
+                    <i class="fa-solid fa-store"></i>
+                    Shop Information
+                </button>
+
+                <button class="setting-tab">
+                    <i class="fa-solid fa-image"></i>
+                    Logo & Branding
+                </button>
+
+                <button class="setting-tab">
+                    <i class="fa-solid fa-phone"></i>
+                    Contact Details
+                </button>
+
+                <button class="setting-tab">
+                    <i class="fa-solid fa-credit-card"></i>
+                    Payment Settings
+                </button>
+
+                <button class="setting-tab">
+                    <i class="fa-solid fa-truck"></i>
+                    Delivery Settings
+                </button>
+
+                <button class="setting-tab">
+                    <i class="fa-solid fa-envelope"></i>
+                    Email Notifications
+                </button>
+
+                <button class="setting-tab">
+                    <i class="fa-solid fa-shield"></i>
+                    Security
+                </button>
+
+                <button class="setting-tab">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    Backup & Restore
+                </button>
+
+            </div>
+
+
+
+            <!-- SETTINGS CONTENT -->
+
+            <div class="settings-content">
+
+
+                <!-- ================= SHOP INFORMATION ================= -->
+
+                <div class="card shop-info">
+
+                    <div class="card-heading">
+
+                        <div class="heading-icon">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+
+                        <div>
+                            <h2>Shop Information</h2>
+                            <p>Update your shop basic information</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label>Shop Name</label>
+
+                            <input type="text"
+                                value="AADI SHOP">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Shop Email</label>
+
+                            <input type="email"
+                                value="support@aadishop.com">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Tagline</label>
+
+                            <input type="text"
+                                value="Style for Everyone">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Phone Number</label>
+
+                            <input type="text"
+                                value="+91 98765 43210">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Description</label>
+
+                            <textarea> Your one-stop destination for the latest fashion, quality products and the best prices. Shop with confidence and style!</textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Address</label>
+
+                            <textarea>Bihar, India</textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="button-area">
+
+                        <button class="save-btn">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= STORE HOURS ================= -->
+
+                <div class="bottom-grid">
+
+
+                    <div class="card store-hours">
+
+                        <div class="card-heading">
+
+                            <div class="heading-icon">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+
+                            <div>
+                                <h2>Store Hours</h2>
+                                <p>Set your shop working hours</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="hours-row">
+
+                            <span>Monday - Friday</span>
+
+                            <input type="time" value="09:00">
+
+                            <input type="time" value="21:00">
+
+                        </div>
+
+
+                        <div class="hours-row">
+
+                            <span>Saturday - Sunday</span>
+
+                            <input type="time" value="10:00">
+
+                            <input type="time" value="20:00">
+
+                        </div>
+
+
+                        <div class="button-area">
+
+                            <button class="save-btn">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                Save Changes
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ================= SOCIAL MEDIA ================= -->
+
+                    <div class="card social-links">
+
+                        <div class="card-heading">
+
+                            <div class="heading-icon">
+                                <i class="fa-solid fa-share-nodes"></i>
+                            </div>
+
+                            <div>
+                                <h2>Social Media Links</h2>
+                                <p>Add your social media links</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="social-input">
+
+                            <i class="fa-brands fa-facebook"></i>
+
+                            <input type="text"
+                                placeholder="Facebook"
+                                value="https://facebook.com/aadishop">
+
+                        </div>
+
+
+                        <div class="social-input">
+
+                            <i class="fa-brands fa-instagram"></i>
+
+                            <input type="text"
+                                placeholder="Instagram"
+                                value="https://instagram.com/aadishop">
+
+                        </div>
+
+
+                        <div class="social-input">
+
+                            <i class="fa-brands fa-youtube"></i>
+
+                            <input type="text"
+                                placeholder="YouTube"
+                                value="https://youtube.com/@aadishop">
+
+                        </div>
+
+
+                        <div class="social-input">
+
+                            <i class="fa-brands fa-x-twitter"></i>
+
+                            <input type="text"
+                                placeholder="Twitter / X"
+                                value="https://x.com/aadishop">
+
+                        </div>
+
+
+                        <div class="button-area">
+
+                            <button class="save-btn">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                Save Changes
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= LOWER GRID ================= -->
+
+                <div class="bottom-grid">
+
+
+                    <!-- SHOP STATUS -->
+
+                    <div class="card shop-status">
+
+                        <div class="card-heading">
+
+                            <div class="heading-icon">
+                                <i class="fa-solid fa-toggle-on"></i>
+                            </div>
+
+                            <div>
+                                <h2>Shop Status</h2>
+                                <p>Manage your shop visibility</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="status-content">
+
+                            <label class="switch">
+
+                                <input type="checkbox" checked>
+
+                                <span class="slider"></span>
+
+                            </label>
+
+
+                            <div>
+                                <strong>Shop is Active</strong>
+                                <p>Your shop is live and visible to customers</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- DANGER ZONE -->
+
+                    <div class="card danger-zone">
+
+                        <div class="card-heading">
+
+                            <div class="danger-icon">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+
+                            <div>
+                                <h2>Danger Zone</h2>
+                                <p>Irreversible actions</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="danger-content">
+
+                            <button class="delete-btn">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                                Delete Shop
+
+                            </button>
+
+
+                            <p>
+                                <i class="fa-solid fa-circle-exclamation"></i>
+
+                                This action will permanently delete your shop and all data.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+</body>
+
+</html>
